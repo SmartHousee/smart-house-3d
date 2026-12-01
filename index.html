@@ -6,7 +6,7 @@
   <title>Smart House 3D Digital Twin</title>
   <style>
     :root {
-      --bg-dark: #060814;
+      --bg-dark: #070b16;
       --surface: rgba(13, 17, 36, 0.85);
       --surface-card: rgba(24, 31, 61, 0.72);
       --border: rgba(167, 139, 250, 0.22);
@@ -34,7 +34,7 @@
       touch-action: none;
     }
 
-    /* صفحة تسجيل الدخول واسترجاع الباسورد بألوان حديثة وخلفية بيت ذكي 3D */
+    /* صفحة تسجيل الدخول بألوان فاتحة ومشرقة ولوجو بيت ذكي 3D بيلف في الخلفية */
     #loginScreen {
       position: fixed;
       inset: 0;
@@ -45,10 +45,10 @@
       padding: 18px;
       touch-action: auto;
       background:
-        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.28), transparent 46%),
-        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.24), transparent 48%),
-        radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.14), transparent 52%),
-        linear-gradient(155deg, #090c1f 0%, #050712 100%);
+        radial-gradient(circle at 22% 20%, rgba(125, 211, 252, 0.34), transparent 46%),
+        radial-gradient(circle at 80% 78%, rgba(165, 243, 252, 0.26), transparent 50%),
+        radial-gradient(circle at 55% 45%, rgba(224, 242, 254, 0.14), transparent 55%),
+        linear-gradient(155deg, #13233c 0%, #0b1424 55%, #070d19 100%);
     }
 
     #authBgCanvas {
@@ -66,25 +66,24 @@
       z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(6, 8, 20, 0.45) 0%, rgba(6, 8, 20, 0.18) 50%, rgba(6, 8, 20, 0.5) 100%),
-        linear-gradient(180deg, rgba(6, 8, 20, 0.35) 0%, rgba(6, 8, 20, 0.14) 55%, rgba(6, 8, 20, 0.65) 100%);
+        radial-gradient(circle at 50% 50%, rgba(224, 242, 254, 0.06) 0%, rgba(7, 13, 25, 0.45) 100%);
     }
 
     .login-box {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 396px;
-      background: rgba(14, 19, 41, 0.76);
+      max-width: 394px;
+      background: rgba(15, 25, 44, 0.72);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(192, 132, 252, 0.32);
+      border: 1px solid rgba(186, 230, 253, 0.38);
       border-radius: 26px;
       padding: 26px 24px;
       box-shadow:
-        0 30px 75px rgba(0, 0, 0, 0.8),
-        0 0 42px rgba(139, 92, 246, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 28px 70px rgba(2, 6, 23, 0.65),
+        0 0 40px rgba(125, 211, 252, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .login-brand {
@@ -104,8 +103,8 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #c084fc);
-      box-shadow: 0 0 15px rgba(192, 132, 252, 0.85);
+      background: linear-gradient(135deg, #ffffff, #7dd3fc);
+      box-shadow: 0 0 14px rgba(186, 230, 253, 0.95);
       flex-shrink: 0;
     }
 
@@ -113,7 +112,7 @@
       margin: 0;
       font-size: 19px;
       font-weight: 700;
-      background: linear-gradient(90deg, #f8fafc, #c4b5fd, #7dd3fc);
+      background: linear-gradient(90deg, #ffffff, #e0f2fe, #7dd3fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -124,9 +123,9 @@
       letter-spacing: 0.7px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(168, 85, 247, 0.18);
-      border: 1px solid rgba(192, 132, 252, 0.42);
-      color: #e9d5ff;
+      background: rgba(186, 230, 253, 0.18);
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      color: #f0f9ff;
     }
 
     .smart-hero-strip {
@@ -137,8 +136,8 @@
       padding: 10px 12px;
       margin-bottom: 18px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(14, 165, 233, 0.14));
-      border: 1px solid rgba(167, 139, 250, 0.25);
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), rgba(224, 242, 254, 0.08));
+      border: 1px solid rgba(186, 230, 253, 0.28);
     }
 
     .hero-meta {
@@ -149,13 +148,13 @@
 
     .hero-meta strong {
       font-size: 12.5px;
-      color: #f1f5f9;
+      color: #ffffff;
       letter-spacing: 0.2px;
     }
 
     .hero-meta span {
       font-size: 11px;
-      color: #cbd5e1;
+      color: #bae6fd;
     }
 
     .hero-status {
@@ -163,9 +162,9 @@
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.5);
+      color: #a7f3d0;
       white-space: nowrap;
     }
 
@@ -176,7 +175,7 @@
     .field label {
       display: block;
       font-size: 12px;
-      color: #ddd6fe;
+      color: #e0f2fe;
       margin-bottom: 6px;
       font-weight: 600;
     }
@@ -191,8 +190,8 @@
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      background: rgba(7, 10, 24, 0.85);
+      border: 1px solid rgba(186, 230, 253, 0.32);
+      background: rgba(9, 17, 32, 0.78);
       color: #fff;
       font-size: 14px;
       outline: none;
@@ -204,8 +203,8 @@
     }
 
     .field input:focus {
-      border-color: #c084fc;
-      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.2);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.24);
     }
 
     .toggle-pass {
@@ -216,13 +215,13 @@
       padding: 4px 8px !important;
       font-size: 11px !important;
       font-weight: 600 !important;
-      background: rgba(88, 28, 135, 0.65) !important;
-      color: #f3e8ff !important;
+      background: rgba(125, 211, 252, 0.22) !important;
+      color: #f0f9ff !important;
       border-radius: 7px !important;
     }
 
     .toggle-pass:hover {
-      background: rgba(107, 33, 168, 0.9) !important;
+      background: rgba(125, 211, 252, 0.36) !important;
       color: #fff !important;
     }
 
@@ -248,7 +247,7 @@
 
     .link-btn:hover {
       text-decoration: underline;
-      color: #e9d5ff !important;
+      color: #ffffff !important;
     }
 
     .msg-box {
@@ -263,21 +262,21 @@
     }
 
     .msg-error {
-      background: rgba(225, 29, 72, 0.18);
-      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.5);
       color: #fda4af;
     }
 
     .msg-info {
-      background: rgba(14, 165, 233, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      color: #e0f2fe;
     }
 
     .msg-success {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
     }
 
     .primary-submit {
@@ -285,16 +284,16 @@
       padding: 11px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1, #06b6d4);
-      color: #fff;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04101f;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.38);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.34);
       transition: transform 0.15s, filter 0.2s;
     }
 
-    .primary-submit:hover { filter: brightness(1.1); }
+    .primary-submit:hover { filter: brightness(1.08); }
     .primary-submit:active { transform: scale(0.99); }
 
     #recoveryView { display: none; }
@@ -647,8 +646,8 @@
       }
 
       .m-chip-btn.active-tab {
-        background: rgba(99, 102, 241, 0.45);
-        border-color: #c084fc;
+        background: rgba(2, 132, 199, 0.45);
+        border-color: #7dd3fc;
         color: #fff;
       }
 
@@ -1019,33 +1018,47 @@
         this.pumpTimer = setInterval(pulse, 420);
       },
 
+      /* إنذار حريق واقعي حاد (نبضات إنذار متتالية حاسمة على نمط أجهزة الإنذار الفعلية) */
       setFireAlarm(active) {
         if (this.fireTimer) {
           clearInterval(this.fireTimer);
           this.fireTimer = null;
         }
         if (!active || !this.enabled) return;
-        const sirenCycle = () => {
+        const alarmBurst = () => {
           if (!this.enabled) return;
           const ctx = this.ensureCtx();
           if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(640, now);
-          osc.frequency.linearRampToValueAtTime(1120, now + 0.24);
-          osc.frequency.linearRampToValueAtTime(640, now + 0.48);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.14, now + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.5);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.52);
+
+          const beats = [0, 0.16, 0.32];
+          beats.forEach((offset) => {
+            const start = ctx.currentTime + offset;
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc1.type = 'square';
+            osc2.type = 'sawtooth';
+            osc1.frequency.setValueAtTime(1960, start);
+            osc2.frequency.setValueAtTime(2480, start);
+
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.11, start + 0.012);
+            gain.gain.setValueAtTime(0.11, start + 0.095);
+            gain.gain.exponentialRampToValueAtTime(0.0005, start + 0.125);
+
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc1.start(start);
+            osc2.start(start);
+            osc1.stop(start + 0.13);
+            osc2.stop(start + 0.13);
+          });
         };
-        sirenCycle();
-        this.fireTimer = setInterval(sirenCycle, 560);
+        alarmBurst();
+        this.fireTimer = setInterval(alarmBurst, 780);
       },
 
       stopAllLoops() {
@@ -1087,11 +1100,12 @@
       };
     }
 
-    /* مشهد بيت ذكي ثلاثي الأبعاد بألوان أرجوانية وسماوية في خلفية صفحة تسجيل الدخول */
+    /* لوجو بيت ذكي ثلاثي الأبعاد بألوان فاتحة يلف باستمرار في خلفية صفحة تسجيل الدخول */
     let bgRenderer = null;
     let bgScene = null;
     let bgCamera = null;
-    let bgHouseGroup = null;
+    let bgLogoGroup = null;
+    let bgOrbitRing = null;
     let bgWindowMeshes = [];
 
     function initAuthSmartHouseBackground() {
@@ -1101,133 +1115,124 @@
       const { width, height } = getViewportSize();
       bgScene = new THREE.Scene();
       bgCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 200);
-      bgCamera.position.set(0, 3.8, 11.4);
-      bgCamera.lookAt(0, 0.85, 0);
+      bgCamera.position.set(0, 2.4, 9.5);
+      bgCamera.lookAt(0, 0.4, 0);
 
       bgRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       bgRenderer.setSize(width, height);
       bgRenderer.outputColorSpace = THREE.SRGBColorSpace;
 
-      const ambient = new THREE.AmbientLight(0xc4b5fd, 1.05);
+      const ambient = new THREE.AmbientLight(0xf0f9ff, 1.35);
       bgScene.add(ambient);
 
-      const cyanLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
-      cyanLight.position.set(6, 10, 8);
-      bgScene.add(cyanLight);
+      const brightKey = new THREE.DirectionalLight(0xffffff, 2.2);
+      brightKey.position.set(5, 9, 7);
+      bgScene.add(brightKey);
 
-      const violetLight = new THREE.PointLight(0xc084fc, 2.8, 15);
-      violetLight.position.set(-2.8, 2.4, 3.5);
-      bgScene.add(violetLight);
+      const cyanFill = new THREE.PointLight(0x7dd3fc, 2.5, 16);
+      cyanFill.position.set(-4, 2.5, 4);
+      bgScene.add(cyanFill);
 
-      const grid = new THREE.GridHelper(24, 24, 0x8b5cf6, 0x1e1b4b);
-      grid.position.y = -1.65;
-      bgScene.add(grid);
+      bgLogoGroup = new THREE.Group();
 
-      bgHouseGroup = new THREE.Group();
-
-      const baseMat = new THREE.MeshStandardMaterial({
-        color: 0x13112b,
-        roughness: 0.3,
-        metalness: 0.7
-      });
-      const wallMat = new THREE.MeshStandardMaterial({
-        color: 0x1e1b4b,
-        roughness: 0.42,
-        metalness: 0.4
-      });
-      const roofMat = new THREE.MeshStandardMaterial({
-        color: 0x7c3aed,
-        roughness: 0.28,
-        metalness: 0.65
-      });
-      const trimMat = new THREE.MeshStandardMaterial({
-        color: 0x0ea5e9,
+      const brightBodyMat = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
         roughness: 0.25,
-        metalness: 0.6
+        metalness: 0.15
       });
-      const winMat = new THREE.MeshStandardMaterial({
-        color: 0x67e8f9,
+      const softRoofMat = new THREE.MeshStandardMaterial({
+        color: 0x7dd3fc,
         emissive: 0x38bdf8,
-        emissiveIntensity: 1.65,
+        emissiveIntensity: 0.22,
+        roughness: 0.25,
+        metalness: 0.3
+      });
+      const basePlateMat = new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe,
+        roughness: 0.3,
+        metalness: 0.2
+      });
+      const brightWinMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xbae6fd,
+        emissiveIntensity: 1.4,
         roughness: 0.15
       });
 
-      const plot = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.28, 5.6), baseMat);
-      plot.position.y = -1.5;
-      bgHouseGroup.add(plot);
+      const discBase = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.5, 0.22, 48), basePlateMat);
+      discBase.position.y = -1.25;
+      bgLogoGroup.add(discBase);
 
-      const gardenPad = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 4.6), new THREE.MeshStandardMaterial({
-        color: 0x10b981,
-        roughness: 0.7,
-        metalness: 0.1
-      }));
-      gardenPad.position.set(2.1, -1.32, 0);
-      bgHouseGroup.add(gardenPad);
+      const houseCube = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.65, 2.1), brightBodyMat);
+      houseCube.position.set(0, -0.3, 0);
+      bgLogoGroup.add(houseCube);
 
-      const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(3.7, 2.05, 3.0), wallMat);
-      mainBlock.position.set(-0.75, -0.32, 0);
-      bgHouseGroup.add(mainBlock);
+      /* سقف مائل بأسلوب لوجو البيت الذكي */
+      const roofGeo = new THREE.ConeGeometry(1.92, 1.15, 4);
+      const roofMesh = new THREE.Mesh(roofGeo, softRoofMat);
+      roofMesh.position.set(0, 1.08, 0);
+      roofMesh.rotation.y = Math.PI / 4;
+      roofMesh.scale.set(1.08, 1, 0.96);
+      bgLogoGroup.add(roofMesh);
 
-      const upperBlock = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.45, 2.3), wallMat);
-      upperBlock.position.set(-1.25, 1.4, -0.15);
-      bgHouseGroup.add(upperBlock);
+      /* هالة / إشارة ذكية أعلى السقف */
+      const smartNode = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18, 20, 20),
+        new THREE.MeshBasicMaterial({ color: 0xffffff })
+      );
+      smartNode.position.set(0, 1.85, 0);
+      bgLogoGroup.add(smartNode);
 
-      const mainRoof = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.18, 3.3), roofMat);
-      mainRoof.position.set(-0.75, 0.76, 0);
-      bgHouseGroup.add(mainRoof);
+      const wave1 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42, 0.032, 12, 36),
+        new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.85 })
+      );
+      wave1.position.set(0, 1.85, 0);
+      bgLogoGroup.add(wave1);
 
-      const upperRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 2.6), trimMat);
-      upperRoof.position.set(-1.25, 2.2, -0.15);
-      bgHouseGroup.add(upperRoof);
+      const wave2 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.72, 0.025, 12, 36),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.65 })
+      );
+      wave2.position.set(0, 1.85, 0);
+      bgLogoGroup.add(wave2);
 
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 1.25), roofMat);
-      canopy.position.set(1.75, 0.45, 0.55);
-      bgHouseGroup.add(canopy);
+      /* نوافذ وباب فاتح */
+      const doorMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, 0.88, 0.08),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.25 })
+      );
+      doorMesh.position.set(0, -0.68, 1.07);
+      bgLogoGroup.add(doorMesh);
 
-      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.8, 0.14), baseMat);
-      pillar.position.set(2.42, -0.45, 1.05);
-      bgHouseGroup.add(pillar);
-
-      const winPositions = [
-        [-1.45, -0.25, 1.52],
-        [0.0, -0.25, 1.52],
-        [-1.7, 1.4, 1.02],
-        [-0.8, 1.4, 1.02]
+      const winCoords = [
+        [-0.68, -0.22, 1.07],
+        [0.68, -0.22, 1.07],
+        [-1.19, -0.22, 0],
+        [1.19, -0.22, 0]
       ];
-      bgWindowMeshes = winPositions.map(([x, y, z], i) => {
-        const mat = winMat.clone();
-        if (i % 2 === 1) {
-          mat.color.setHex(0xe9d5ff);
-          mat.emissive.setHex(0xc084fc);
-        }
-        const w = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.65, 0.08), mat);
+      bgWindowMeshes = winCoords.map(([x, y, z], idx) => {
+        const isSide = idx >= 2;
+        const w = new THREE.Mesh(
+          new THREE.BoxGeometry(isSide ? 0.08 : 0.48, 0.46, isSide ? 0.52 : 0.08),
+          brightWinMat.clone()
+        );
         w.position.set(x, y, z);
-        bgHouseGroup.add(w);
+        bgLogoGroup.add(w);
         return w;
       });
 
-      const beacon = new THREE.Mesh(
-        new THREE.SphereGeometry(0.15, 16, 16),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      /* حلقة مدارية فاتحة تلف حول اللوجو */
+      bgOrbitRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.85, 0.03, 16, 72),
+        new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.65 })
       );
-      beacon.position.set(-1.25, 2.56, -0.15);
-      bgHouseGroup.add(beacon);
+      bgOrbitRing.rotation.x = Math.PI / 2.4;
+      bgLogoGroup.add(bgOrbitRing);
 
-      const ringGeo = new THREE.RingGeometry(0.24, 0.32, 24);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0xc084fc,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.8
-      });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.set(-1.25, 2.4, -0.15);
-      bgHouseGroup.add(ring);
-
-      bgHouseGroup.position.set(0, -0.1, 0);
-      bgScene.add(bgHouseGroup);
+      bgLogoGroup.position.set(0, 0.1, 0);
+      bgScene.add(bgLogoGroup);
 
       const clock = new THREE.Clock();
       function animateBg() {
@@ -1236,16 +1241,24 @@
         }
         requestAnimationFrame(animateBg);
         const t = clock.getElapsedTime();
-        bgHouseGroup.rotation.y = Math.sin(t * 0.35) * 0.32 - 0.25;
-        bgHouseGroup.position.y = -0.1 + Math.sin(t * 1.2) * 0.06;
 
-        const pulse = 1.25 + Math.sin(t * 2.5) * 0.5;
-        bgWindowMeshes.forEach((m, idx) => {
-          m.material.emissiveIntensity = pulse + (idx % 2) * 0.25;
+        /* دوران مستمر لوجو البيت الذكي */
+        bgLogoGroup.rotation.y = t * 0.65;
+        bgLogoGroup.position.y = 0.1 + Math.sin(t * 1.5) * 0.08;
+        bgOrbitRing.rotation.z = -t * 0.4;
+
+        const wScale1 = 0.85 + ((t * 0.9) % 1) * 0.55;
+        wave1.scale.setScalar(wScale1);
+        wave1.material.opacity = 0.85 * (1 - ((t * 0.9) % 1));
+
+        const wScale2 = 0.85 + (((t * 0.9) + 0.45) % 1) * 0.55;
+        wave2.scale.setScalar(wScale2);
+        wave2.material.opacity = 0.65 * (1 - (((t * 0.9) + 0.45) % 1));
+
+        const glow = 1.25 + Math.sin(t * 2.4) * 0.35;
+        bgWindowMeshes.forEach((m) => {
+          m.material.emissiveIntensity = glow;
         });
-
-        ring.scale.setScalar(1 + ((t * 0.7) % 1) * 0.9);
-        ringMat.opacity = 0.8 * (1 - ((t * 0.7) % 1));
 
         bgRenderer.render(bgScene, bgCamera);
       }
