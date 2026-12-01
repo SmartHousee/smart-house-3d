@@ -34,7 +34,6 @@
       touch-action: none;
     }
 
-    /* صفحة تسجيل الدخول: الاستمارة في الجنب ولوجو بيت ذكي 3D مطور بألوان فاتحة وغامقة */
     #loginScreen {
       position: fixed;
       inset: 0;
@@ -306,7 +305,6 @@
       text-align: center;
     }
 
-    /* واجهة الداشبورد المطورة */
     #appUI {
       display: none;
       position: fixed;
@@ -626,7 +624,6 @@
       gap: 8px;
     }
 
-    /* واجهة الموبايل */
     @media (max-width: 768px) {
       #hud, #showPanelBtn, #panel { display: none !important; }
 
@@ -810,7 +807,6 @@
   </script>
 </head>
 <body>
-  <!-- شاشة تسجيل الدخول واسترجاع الباسورد -->
   <div id="loginScreen">
     <canvas id="authBgCanvas"></canvas>
     <div class="auth-vignette"></div>
@@ -832,7 +828,6 @@
         <span class="hero-status">ONLINE</span>
       </div>
 
-      <!-- نموذج تسجيل الدخول -->
       <form id="loginForm" autocomplete="off">
         <div class="field">
           <label for="username">Username</label>
@@ -853,7 +848,6 @@
         <button id="loginBtn" class="primary-submit" type="submit">Sign In</button>
       </form>
 
-      <!-- نموذج استرجاع الباسورد برقم التليفون وكود التحقق -->
       <div id="recoveryView">
         <div class="field">
           <label for="recoveryPhone">Phone Number</label>
@@ -882,7 +876,6 @@
     </div>
   </div>
 
-  <!-- واجهة التحكم والموديل -->
   <div id="appUI">
     <div id="hud">
       <b>Smart House 3D Digital Twin</b><br />
@@ -893,7 +886,6 @@
       </div>
     </div>
 
-    <!-- شريط تحكم علوي مصغر للموبايل -->
     <div id="mobileTopBar">
       <div class="mobile-strip-row">
         <button class="m-chip-btn" data-mcard="card-cam" type="button">Views</button>
@@ -946,7 +938,6 @@
         </div>
       </div>
 
-      <!-- منطقة تحكم مستقلة لكل الليدات -->
       <div id="card-leds" class="card">
         <div class="card-title"><span>LEDs Zone</span><span id="ledsZoneBadge" class="badge">CUSTOM</span></div>
         <div class="led-zone-grid">
@@ -1016,7 +1007,6 @@
 
     let generatedOtp = null;
 
-    /* نظام المؤثرات الصوتية للتحكم والإنذارات (Web Audio API) */
     const soundEngine = {
       enabled: true,
       ctx: null,
@@ -1086,7 +1076,6 @@
         this.pumpTimer = setInterval(pulse, 420);
       },
 
-      /* إنذار حريق واقعي حاد */
       setFireAlarm(active) {
         if (this.fireTimer) {
           clearInterval(this.fireTimer);
@@ -1168,7 +1157,6 @@
       };
     }
 
-    /* لوجو بيت ذكي ثلاثي الأبعاد مطور بألوان فاتحة وغامقة مع دوران مستمر */
     let bgRenderer = null;
     let bgScene = null;
     let bgCamera = null;
@@ -1666,7 +1654,6 @@
       const pumpLight = new THREE.PointLight(0x38bdf8, 0, 45);
       scene.add(pumpLight);
 
-      /* وحدات ليد صغيرة بنفس طابع ليدات الباب والجراج وحساسات الموديل: جوه البيت + ضهر البيت */
       const indoorLedLight = new THREE.PointLight(0xfbbf24, 0, 80);
       scene.add(indoorLedLight);
 
@@ -1739,13 +1726,11 @@
         const size = box.getSize(new THREE.Vector3());
         const nodeScale = Math.max(Math.min(size.x, size.z) * 0.045, 1.0);
 
-        /* جوه البيت فعلاً داخل الكتلة في مستوى الغرف */
         indoorLedNode.group.position.set(c.x, c.y - size.y * 0.12, c.z);
         indoorLedNode.group.scale.setScalar(nodeScale);
         indoorLedLight.position.set(c.x, c.y - size.y * 0.08, c.z);
         indoorLedLight.distance = Math.max(size.x, size.z) * 1.4;
 
-        /* ضهر البيت في الخلف */
         backLedNode.group.position.set(c.x, c.y + size.y * 0.15, box.min.z - 0.6 * nodeScale);
         backLedNode.group.scale.setScalar(nodeScale);
         backLedLight.position.copy(backLedNode.group.position);
@@ -1787,6 +1772,34 @@
           zoneBadge.className = 'badge ok';
         }
         btnAll.textContent = activeCount === 5 ? 'Turn All LEDs OFF' : 'Turn All LEDs ON';
+      }
+
+      function findPart(possibleNames) {
+        for (const name of possibleNames) {
+          if (parts[name]) return parts[name];
+        }
+        const keys = Object.keys(parts);
+        for (const p of possibleNames) {
+          const foundKey = keys.find((k) => k.toLowerCase().includes(p.toLowerCase()));
+          if (foundKey) return parts[foundKey];
+        }
+        return null;
+      }
+
+      function setEmissiveByCandidates(possibleNames, colorHex, intensity) {
+        const obj = findPart(possibleNames);
+        if (!obj) return;
+        obj.traverse((child) => {
+          if (child.isMesh && child.material) {
+            child.material = child.material.clone();
+            child.material.emissive = new THREE.Color(colorHex);
+            child.material.emissiveIntensity = intensity;
+          }
+        });
+      }
+
+      function setEmissive(objName, colorHex, intensity) {
+        setEmissiveByCandidates([objName], colorHex, intensity);
       }
 
       function applyAllLedsState() {
@@ -1954,34 +1967,6 @@
         desiredTarget = null;
       });
 
-      function findPart(possibleNames) {
-        for (const name of possibleNames) {
-          if (parts[name]) return parts[name];
-        }
-        const keys = Object.keys(parts);
-        for (const p of possibleNames) {
-          const foundKey = keys.find((k) => k.toLowerCase().includes(p.toLowerCase()));
-          if (foundKey) return parts[foundKey];
-        }
-        return null;
-      }
-
-      function setEmissiveByCandidates(possibleNames, colorHex, intensity) {
-        const obj = findPart(possibleNames);
-        if (!obj) return;
-        obj.traverse((child) => {
-          if (child.isMesh && child.material) {
-            child.material = child.material.clone();
-            child.material.emissive = new THREE.Color(colorHex);
-            child.material.emissiveIntensity = intensity;
-          }
-        });
-      }
-
-      function setEmissive(objName, colorHex, intensity) {
-        setEmissiveByCandidates([objName], colorHex, intensity);
-      }
-
       function updatePumpVisuals() {
         const pumpBadge = document.getElementById('pumpBadge');
         const pumpObj = findPart(['garden_pump', 'water_pump', 'irrigation_pump', 'pump']);
@@ -2040,6 +2025,8 @@
         model.traverse((obj) => {
           if (obj.name) parts[obj.name] = obj;
         });
+
+        applyAllLedsState();
       });
 
       document.getElementById('btnLedIndoor').onclick = () => {
@@ -2312,3 +2299,19 @@
   </script>
 </body>
 </html>
+```[cite: 3]
+
+### خطوات سريعة للتحقق بعد استبدال الكود:
+
+<Steps>
+  <Step subtitle="فتح الصفحة بعد الحفظ" title="اختبار تشغيل الواجهة والـ 3D">
+    احفظ الملف باسم `index.html` بجانب `smart_house.glb`، وافتح الصفحة وسجّل الدخول وتأكد من ظهور المشهد ثلاثي الأبعاد دون رسائل خطأ[cite: 3].
+    *Verification:* تحميل الموديل وظهور لوحة التحكم والرادار بوضوح في المتصفح[cite: 3].
+  </Step>
+  <Step subtitle="الضغط على زر Night Mode" title="التحقق من إضاءة الليدين الأخيرين">
+    اضغط على `Toggle Night Mode` وتابع إضاءة المشهد والليد الداخلي وليد الضهر وحالة أزرار `LEDs Zone`[cite: 3].
+    *Verification:* انخفاض إضاءة المشهد لوضع الليل وتشغيل الليد الداخلي وليد الضهر مع تحديث حالة الأزرار[cite: 3].
+  </Step>
+</Steps>
+
+لو ظهر أي خطأ في المتصفح (افتح `F12` ثم `Console`)، ابعتلي نص الخطأ هنا وهنعالجه فوراً.
