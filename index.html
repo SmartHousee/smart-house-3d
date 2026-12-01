@@ -34,21 +34,22 @@
       touch-action: none;
     }
 
-    /* صفحة تسجيل الدخول بألوان فاتحة ومشرقة ولوجو بيت ذكي 3D بيلف في الخلفية */
+    /* صفحة تسجيل الدخول بألوان فاتحة ومشرقة ولوجو بيت ذكي 3D واضح وبيلف */
     #loginScreen {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 18px;
+      padding: 20px 18px;
+      overflow-y: auto;
       touch-action: auto;
       background:
-        radial-gradient(circle at 22% 20%, rgba(125, 211, 252, 0.34), transparent 46%),
-        radial-gradient(circle at 80% 78%, rgba(165, 243, 252, 0.26), transparent 50%),
-        radial-gradient(circle at 55% 45%, rgba(224, 242, 254, 0.14), transparent 55%),
-        linear-gradient(155deg, #13233c 0%, #0b1424 55%, #070d19 100%);
+        radial-gradient(circle at 22% 20%, rgba(125, 211, 252, 0.36), transparent 46%),
+        radial-gradient(circle at 80% 78%, rgba(186, 230, 253, 0.28), transparent 50%),
+        radial-gradient(circle at 55% 45%, rgba(240, 249, 255, 0.16), transparent 55%),
+        linear-gradient(155deg, #162a48 0%, #0d192e 55%, #070e1c 100%);
     }
 
     #authBgCanvas {
@@ -66,42 +67,43 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 50%, rgba(224, 242, 254, 0.06) 0%, rgba(7, 13, 25, 0.45) 100%);
+        radial-gradient(circle at 50% 52%, rgba(240, 249, 255, 0.04) 0%, rgba(7, 14, 28, 0.34) 100%);
     }
 
     .login-box {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 394px;
-      background: rgba(15, 25, 44, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(186, 230, 253, 0.38);
-      border-radius: 26px;
-      padding: 26px 24px;
+      max-width: 386px;
+      margin-top: 6px;
+      background: rgba(15, 25, 44, 0.56);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      border: 1px solid rgba(224, 242, 254, 0.44);
+      border-radius: 24px;
+      padding: 20px 21px;
       box-shadow:
-        0 28px 70px rgba(2, 6, 23, 0.65),
-        0 0 40px rgba(125, 211, 252, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        0 24px 60px rgba(2, 6, 23, 0.55),
+        0 0 36px rgba(125, 211, 252, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
 
     .login-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .login-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ffffff, #7dd3fc);
       box-shadow: 0 0 14px rgba(186, 230, 253, 0.95);
@@ -110,7 +112,7 @@
 
     .login-box h2 {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       background: linear-gradient(90deg, #ffffff, #e0f2fe, #7dd3fc);
       -webkit-background-clip: text;
@@ -123,8 +125,8 @@
       letter-spacing: 0.7px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(186, 230, 253, 0.18);
-      border: 1px solid rgba(186, 230, 253, 0.45);
+      background: rgba(186, 230, 253, 0.2);
+      border: 1px solid rgba(186, 230, 253, 0.48);
       color: #f0f9ff;
     }
 
@@ -133,34 +135,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      margin-bottom: 18px;
-      border-radius: 14px;
+      padding: 8px 11px;
+      margin-bottom: 14px;
+      border-radius: 13px;
       background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), rgba(224, 242, 254, 0.08));
-      border: 1px solid rgba(186, 230, 253, 0.28);
+      border: 1px solid rgba(186, 230, 253, 0.3);
     }
 
     .hero-meta {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .hero-meta strong {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #ffffff;
       letter-spacing: 0.2px;
     }
 
     .hero-meta span {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #bae6fd;
     }
 
     .hero-status {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: rgba(52, 211, 153, 0.22);
       border: 1px solid rgba(110, 231, 183, 0.5);
@@ -169,14 +171,14 @@
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 11px;
     }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #e0f2fe;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-weight: 600;
     }
 
@@ -188,18 +190,18 @@
 
     .field input {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(186, 230, 253, 0.32);
-      background: rgba(9, 17, 32, 0.78);
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      background: rgba(9, 17, 32, 0.72);
       color: #fff;
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .field input.has-toggle {
-      padding-right: 56px;
+      padding-right: 54px;
     }
 
     .field input:focus {
@@ -209,34 +211,34 @@
 
     .toggle-pass {
       position: absolute;
-      right: 8px;
+      right: 7px;
       width: auto !important;
       margin: 0 !important;
       padding: 4px 8px !important;
-      font-size: 11px !important;
+      font-size: 10.5px !important;
       font-weight: 600 !important;
-      background: rgba(125, 211, 252, 0.22) !important;
+      background: rgba(125, 211, 252, 0.24) !important;
       color: #f0f9ff !important;
       border-radius: 7px !important;
     }
 
     .toggle-pass:hover {
-      background: rgba(125, 211, 252, 0.36) !important;
+      background: rgba(125, 211, 252, 0.38) !important;
       color: #fff !important;
     }
 
     .form-actions-row {
       display: flex;
       justify-content: flex-end;
-      margin-top: -4px;
-      margin-bottom: 14px;
+      margin-top: -2px;
+      margin-bottom: 11px;
     }
 
     .link-btn {
       background: none !important;
       border: none !important;
       color: #7dd3fc !important;
-      font-size: 12px !important;
+      font-size: 11.5px !important;
       font-weight: 600 !important;
       padding: 0 !important;
       margin: 0 !important;
@@ -252,41 +254,41 @@
 
     .msg-box {
       display: none;
-      margin-bottom: 13px;
-      padding: 9px 12px;
+      margin-bottom: 11px;
+      padding: 8px 11px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1.45;
       word-break: break-word;
     }
 
     .msg-error {
-      background: rgba(225, 29, 72, 0.2);
+      background: rgba(225, 29, 72, 0.22);
       border: 1px solid rgba(251, 113, 133, 0.5);
       color: #fda4af;
     }
 
     .msg-info {
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       border: 1px solid rgba(125, 211, 252, 0.5);
       color: #e0f2fe;
     }
 
     .msg-success {
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       border: 1px solid rgba(52, 211, 153, 0.5);
       color: #a7f3d0;
     }
 
     .primary-submit {
       width: 100%;
-      padding: 11px;
+      padding: 10px;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #04101f;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(56, 189, 248, 0.34);
@@ -300,7 +302,7 @@
     #otpStep { display: none; }
 
     .back-row {
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: center;
     }
 
@@ -387,7 +389,7 @@
       top: 14px;
       right: 14px;
       z-index: 14;
-      width: 312px;
+      width: 318px;
       max-height: calc(100dvh - 28px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
@@ -470,6 +472,34 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+    }
+
+    .led-zone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .led-zone-grid button {
+      margin-top: 0;
+      padding: 7px 8px;
+      font-size: 11px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+    }
+
+    .led-zone-grid button.led-active {
+      background: rgba(2, 132, 199, 0.34);
+      border-color: #38bdf8;
+      color: #f0f9ff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+
+    .led-zone-grid button.led-full {
+      grid-column: 1 / -1;
+      background: rgba(79, 70, 229, 0.75);
+      border-color: rgba(167, 139, 250, 0.35);
     }
 
     .cam-grid {
@@ -601,8 +631,9 @@
       #hud, #showPanelBtn, #panel { display: none !important; }
 
       .login-box {
-        padding: 22px 18px;
-        border-radius: 22px;
+        padding: 18px 16px;
+        border-radius: 20px;
+        margin-top: 4px;
       }
 
       #mobileTopBar {
@@ -693,8 +724,9 @@
         padding: 2px 6px;
       }
 
-      #mobilePopoverCard .cam-grid {
-        grid-template-columns: repeat(3, 1fr);
+      #mobilePopoverCard .cam-grid,
+      #mobilePopoverCard .led-zone-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 4px;
       }
 
@@ -807,7 +839,7 @@
         </div>
         <button id="sendCodeBtn" class="primary-submit" type="button">Send Code via Telegram</button>
 
-        <div id="otpStep" style="margin-top: 14px;">
+        <div id="otpStep" style="margin-top: 12px;">
           <div class="field">
             <label for="otpCode">Verification Code (6 Digits)</label>
             <input id="otpCode" type="text" maxlength="6" inputmode="numeric" autocomplete="off" />
@@ -819,7 +851,7 @@
           <button id="resetPassBtn" class="primary-submit" type="button">Reset Password</button>
         </div>
 
-        <div id="recoveryMsg" class="msg-box" style="margin-top: 12px;"></div>
+        <div id="recoveryMsg" class="msg-box" style="margin-top: 10px;"></div>
 
         <div class="back-row">
           <button id="backToLoginBtn" class="link-btn" type="button">Back to Login</button>
@@ -843,6 +875,7 @@
     <div id="mobileTopBar">
       <div class="mobile-strip-row">
         <button class="m-chip-btn" data-mcard="card-cam" type="button">Views</button>
+        <button class="m-chip-btn" data-mcard="card-leds" type="button">LEDs</button>
         <button class="m-chip-btn" data-mcard="card-door" type="button">Door</button>
         <button class="m-chip-btn" data-mcard="card-garage" type="button">Garage</button>
         <button class="m-chip-btn" data-mcard="card-tank" type="button">Tank</button>
@@ -888,6 +921,19 @@
           <button id="camGarden">Garden & Tank</button>
           <button id="camTop">Top / Roof</button>
           <button id="camReset">Reset View</button>
+        </div>
+      </div>
+
+      <!-- منطقة تحكم مستقلة لكل الليدات (داخل البيت + ضهر البيت + باقي الليدات) -->
+      <div id="card-leds" class="card">
+        <div class="card-title"><span>LEDs Zone</span><span id="ledsZoneBadge" class="badge">CUSTOM</span></div>
+        <div class="led-zone-grid">
+          <button id="btnLedIndoor" type="button">Indoor LED: OFF</button>
+          <button id="btnLedBack" type="button">Back LED: OFF</button>
+          <button id="btnLedDoor" type="button">Door LED: OFF</button>
+          <button id="btnLedGarage" type="button">Garage LED: OFF</button>
+          <button id="btnLedNight" type="button">Night LEDs: OFF</button>
+          <button id="btnLedAll" class="led-full" type="button">Toggle All LEDs</button>
         </div>
       </div>
 
@@ -1018,7 +1064,7 @@
         this.pumpTimer = setInterval(pulse, 420);
       },
 
-      /* إنذار حريق واقعي حاد (نبضات إنذار متتالية حاسمة على نمط أجهزة الإنذار الفعلية) */
+      /* إنذار حريق واقعي حاد */
       setFireAlarm(active) {
         if (this.fireTimer) {
           clearInterval(this.fireTimer);
@@ -1100,7 +1146,7 @@
       };
     }
 
-    /* لوجو بيت ذكي ثلاثي الأبعاد بألوان فاتحة يلف باستمرار في خلفية صفحة تسجيل الدخول */
+    /* لوجو بيت ذكي ثلاثي الأبعاد بألوان فاتحة يلف باستمرار وواضح بالكامل */
     let bgRenderer = null;
     let bgScene = null;
     let bgCamera = null;
@@ -1115,107 +1161,108 @@
       const { width, height } = getViewportSize();
       bgScene = new THREE.Scene();
       bgCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 200);
-      bgCamera.position.set(0, 2.4, 9.5);
-      bgCamera.lookAt(0, 0.4, 0);
+      bgCamera.position.set(0, 2.2, 10.6);
+      bgCamera.lookAt(0, 0.2, 0);
 
       bgRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       bgRenderer.setSize(width, height);
       bgRenderer.outputColorSpace = THREE.SRGBColorSpace;
 
-      const ambient = new THREE.AmbientLight(0xf0f9ff, 1.35);
+      const ambient = new THREE.AmbientLight(0xffffff, 1.55);
       bgScene.add(ambient);
 
-      const brightKey = new THREE.DirectionalLight(0xffffff, 2.2);
-      brightKey.position.set(5, 9, 7);
+      const brightKey = new THREE.DirectionalLight(0xffffff, 2.6);
+      brightKey.position.set(5, 10, 8);
       bgScene.add(brightKey);
 
-      const cyanFill = new THREE.PointLight(0x7dd3fc, 2.5, 16);
-      cyanFill.position.set(-4, 2.5, 4);
+      const cyanFill = new THREE.PointLight(0xbae6fd, 3.0, 18);
+      cyanFill.position.set(-4, 2.5, 5);
       bgScene.add(cyanFill);
 
       bgLogoGroup = new THREE.Group();
 
       const brightBodyMat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
-        roughness: 0.25,
-        metalness: 0.15
+        color: 0xffffff,
+        emissive: 0xe0f2fe,
+        emissiveIntensity: 0.25,
+        roughness: 0.22,
+        metalness: 0.12
       });
       const softRoofMat = new THREE.MeshStandardMaterial({
         color: 0x7dd3fc,
         emissive: 0x38bdf8,
-        emissiveIntensity: 0.22,
-        roughness: 0.25,
-        metalness: 0.3
+        emissiveIntensity: 0.35,
+        roughness: 0.24,
+        metalness: 0.25
       });
       const basePlateMat = new THREE.MeshStandardMaterial({
-        color: 0xe0f2fe,
-        roughness: 0.3,
-        metalness: 0.2
+        color: 0xf0f9ff,
+        emissive: 0xbae6fd,
+        emissiveIntensity: 0.2,
+        roughness: 0.28,
+        metalness: 0.18
       });
       const brightWinMat = new THREE.MeshStandardMaterial({
         color: 0xffffff,
-        emissive: 0xbae6fd,
-        emissiveIntensity: 1.4,
+        emissive: 0x7dd3fc,
+        emissiveIntensity: 1.75,
         roughness: 0.15
       });
 
-      const discBase = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.5, 0.22, 48), basePlateMat);
-      discBase.position.y = -1.25;
+      const discBase = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.7, 0.25, 48), basePlateMat);
+      discBase.position.y = -1.35;
       bgLogoGroup.add(discBase);
 
-      const houseCube = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.65, 2.1), brightBodyMat);
-      houseCube.position.set(0, -0.3, 0);
+      const houseCube = new THREE.Mesh(new THREE.BoxGeometry(2.55, 1.78, 2.25), brightBodyMat);
+      houseCube.position.set(0, -0.32, 0);
       bgLogoGroup.add(houseCube);
 
-      /* سقف مائل بأسلوب لوجو البيت الذكي */
-      const roofGeo = new THREE.ConeGeometry(1.92, 1.15, 4);
+      const roofGeo = new THREE.ConeGeometry(2.08, 1.25, 4);
       const roofMesh = new THREE.Mesh(roofGeo, softRoofMat);
-      roofMesh.position.set(0, 1.08, 0);
+      roofMesh.position.set(0, 1.18, 0);
       roofMesh.rotation.y = Math.PI / 4;
       roofMesh.scale.set(1.08, 1, 0.96);
       bgLogoGroup.add(roofMesh);
 
-      /* هالة / إشارة ذكية أعلى السقف */
       const smartNode = new THREE.Mesh(
-        new THREE.SphereGeometry(0.18, 20, 20),
+        new THREE.SphereGeometry(0.2, 20, 20),
         new THREE.MeshBasicMaterial({ color: 0xffffff })
       );
-      smartNode.position.set(0, 1.85, 0);
+      smartNode.position.set(0, 2.02, 0);
       bgLogoGroup.add(smartNode);
 
       const wave1 = new THREE.Mesh(
-        new THREE.TorusGeometry(0.42, 0.032, 12, 36),
-        new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.85 })
+        new THREE.TorusGeometry(0.46, 0.036, 12, 36),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 })
       );
-      wave1.position.set(0, 1.85, 0);
+      wave1.position.set(0, 2.02, 0);
       bgLogoGroup.add(wave1);
 
       const wave2 = new THREE.Mesh(
-        new THREE.TorusGeometry(0.72, 0.025, 12, 36),
-        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.65 })
+        new THREE.TorusGeometry(0.78, 0.028, 12, 36),
+        new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.75 })
       );
-      wave2.position.set(0, 1.85, 0);
+      wave2.position.set(0, 2.02, 0);
       bgLogoGroup.add(wave2);
 
-      /* نوافذ وباب فاتح */
       const doorMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(0.46, 0.88, 0.08),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.25 })
+        new THREE.BoxGeometry(0.5, 0.94, 0.09),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28, metalness: 0.2 })
       );
-      doorMesh.position.set(0, -0.68, 1.07);
+      doorMesh.position.set(0, -0.73, 1.15);
       bgLogoGroup.add(doorMesh);
 
       const winCoords = [
-        [-0.68, -0.22, 1.07],
-        [0.68, -0.22, 1.07],
-        [-1.19, -0.22, 0],
-        [1.19, -0.22, 0]
+        [-0.74, -0.22, 1.15],
+        [0.74, -0.22, 1.15],
+        [-1.29, -0.22, 0],
+        [1.29, -0.22, 0]
       ];
       bgWindowMeshes = winCoords.map(([x, y, z], idx) => {
         const isSide = idx >= 2;
         const w = new THREE.Mesh(
-          new THREE.BoxGeometry(isSide ? 0.08 : 0.48, 0.46, isSide ? 0.52 : 0.08),
+          new THREE.BoxGeometry(isSide ? 0.09 : 0.52, 0.5, isSide ? 0.56 : 0.09),
           brightWinMat.clone()
         );
         w.position.set(x, y, z);
@@ -1223,15 +1270,14 @@
         return w;
       });
 
-      /* حلقة مدارية فاتحة تلف حول اللوجو */
       bgOrbitRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.85, 0.03, 16, 72),
-        new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.65 })
+        new THREE.TorusGeometry(3.1, 0.036, 16, 72),
+        new THREE.MeshBasicMaterial({ color: 0xf0f9ff, transparent: true, opacity: 0.8 })
       );
       bgOrbitRing.rotation.x = Math.PI / 2.4;
       bgLogoGroup.add(bgOrbitRing);
 
-      bgLogoGroup.position.set(0, 0.1, 0);
+      bgLogoGroup.position.set(0, 0.15, 0.6);
       bgScene.add(bgLogoGroup);
 
       const clock = new THREE.Clock();
@@ -1242,20 +1288,19 @@
         requestAnimationFrame(animateBg);
         const t = clock.getElapsedTime();
 
-        /* دوران مستمر لوجو البيت الذكي */
         bgLogoGroup.rotation.y = t * 0.65;
-        bgLogoGroup.position.y = 0.1 + Math.sin(t * 1.5) * 0.08;
+        bgLogoGroup.position.y = 0.15 + Math.sin(t * 1.5) * 0.08;
         bgOrbitRing.rotation.z = -t * 0.4;
 
         const wScale1 = 0.85 + ((t * 0.9) % 1) * 0.55;
         wave1.scale.setScalar(wScale1);
-        wave1.material.opacity = 0.85 * (1 - ((t * 0.9) % 1));
+        wave1.material.opacity = 0.92 * (1 - ((t * 0.9) % 1));
 
         const wScale2 = 0.85 + (((t * 0.9) + 0.45) % 1) * 0.55;
         wave2.scale.setScalar(wScale2);
-        wave2.material.opacity = 0.65 * (1 - (((t * 0.9) + 0.45) % 1));
+        wave2.material.opacity = 0.75 * (1 - (((t * 0.9) + 0.45) % 1));
 
-        const glow = 1.25 + Math.sin(t * 2.4) * 0.35;
+        const glow = 1.45 + Math.sin(t * 2.4) * 0.35;
         bgWindowMeshes.forEach((m) => {
           m.material.emissiveIntensity = glow;
         });
@@ -1524,6 +1569,25 @@
       const pumpLight = new THREE.PointLight(0x38bdf8, 0, 45);
       scene.add(pumpLight);
 
+      /* ليد داخلي جو البيت + ليد في ضهر البيت */
+      const indoorLedLight = new THREE.PointLight(0xfbbf24, 0, 65);
+      scene.add(indoorLedLight);
+
+      const backLedLight = new THREE.PointLight(0x38bdf8, 0, 65);
+      scene.add(backLedLight);
+
+      const indoorFixture = new THREE.Mesh(
+        new THREE.SphereGeometry(1.1, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a, visible: false })
+      );
+      scene.add(indoorFixture);
+
+      const backFixture = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.65, 0.45),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, visible: false })
+      );
+      scene.add(backFixture);
+
       const radarCanvas = document.getElementById('radarCanvas');
       const rCtx = radarCanvas.getContext('2d');
       const rCx = radarCanvas.width / 2;
@@ -1550,8 +1614,83 @@
         nightMode: false,
         fireEmergency: false,
         radarAngle: 0,
-        radarDir: 1
+        radarDir: 1,
+        leds: {
+          indoor: false,
+          back: false,
+          door: false,
+          garage: false,
+          night: false
+        }
       };
+
+      function positionZoneLightsFromModel(box) {
+        const c = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+
+        indoorLedLight.position.set(c.x, c.y + size.y * 0.12, c.z);
+        indoorFixture.position.copy(indoorLedLight.position);
+
+        backLedLight.position.set(c.x, c.y + size.y * 0.15, c.z - Math.max(size.z * 0.56, 8));
+        backFixture.position.copy(backLedLight.position);
+      }
+
+      function syncLedsZoneUI() {
+        const btnIndoor = document.getElementById('btnLedIndoor');
+        const btnBack = document.getElementById('btnLedBack');
+        const btnDoorLed = document.getElementById('btnLedDoor');
+        const btnGarageLed = document.getElementById('btnLedGarage');
+        const btnNightLed = document.getElementById('btnLedNight');
+        const btnAll = document.getElementById('btnLedAll');
+        const zoneBadge = document.getElementById('ledsZoneBadge');
+
+        btnIndoor.textContent = `Indoor LED: ${state.leds.indoor ? 'ON' : 'OFF'}`;
+        btnIndoor.classList.toggle('led-active', state.leds.indoor);
+
+        btnBack.textContent = `Back LED: ${state.leds.back ? 'ON' : 'OFF'}`;
+        btnBack.classList.toggle('led-active', state.leds.back);
+
+        btnDoorLed.textContent = `Door LED: ${state.leds.door ? 'ON' : 'OFF'}`;
+        btnDoorLed.classList.toggle('led-active', state.leds.door);
+
+        btnGarageLed.textContent = `Garage LED: ${state.leds.garage ? 'ON' : 'OFF'}`;
+        btnGarageLed.classList.toggle('led-active', state.leds.garage);
+
+        btnNightLed.textContent = `Night LEDs: ${state.leds.night ? 'ON' : 'OFF'}`;
+        btnNightLed.classList.toggle('led-active', state.leds.night);
+
+        const activeCount = Object.values(state.leds).filter(Boolean).length;
+        if (activeCount === 5) {
+          zoneBadge.textContent = 'ALL ON';
+          zoneBadge.className = 'badge ok';
+        } else if (activeCount === 0) {
+          zoneBadge.textContent = 'ALL OFF';
+          zoneBadge.className = 'badge';
+        } else {
+          zoneBadge.textContent = `${activeCount}/5 ON`;
+          zoneBadge.className = 'badge ok';
+        }
+        btnAll.textContent = activeCount === 5 ? 'Turn All LEDs OFF' : 'Turn All LEDs ON';
+      }
+
+      function applyAllLedsState() {
+        indoorLedLight.intensity = state.leds.indoor ? 9 : 0;
+        indoorFixture.visible = state.leds.indoor;
+        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0xfbbf24, state.leds.indoor ? 3.2 : 0);
+
+        backLedLight.intensity = state.leds.back ? 9 : 0;
+        backFixture.visible = state.leds.back;
+        setEmissiveByCandidates(['back_led', 'rear_led', 'house_back_led', 'back_light'], 0x38bdf8, state.leds.back ? 3.2 : 0);
+
+        setEmissive('front_door_led', 0x38bdf8, state.leds.door ? 2.5 : 0);
+        setEmissive('garage_led', 0x22c55e, state.leds.garage ? 2.5 : 0);
+
+        ['night_light_1', 'night_light_2', 'night_light_3', 'night_light_4'].forEach((id) => {
+          setEmissive(id, 0xfde047, state.leds.night ? 3.0 : 0);
+        });
+
+        syncLedsZoneUI();
+      }
 
       function syncSoundButtons() {
         soundToggleBtn.textContent = soundEngine.enabled ? 'SFX ON' : 'SFX OFF';
@@ -1771,6 +1910,7 @@
         const sphere = box.getBoundingSphere(new THREE.Sphere());
         radius = sphere.radius || 65;
 
+        positionZoneLightsFromModel(box);
         applyOverviewCamera();
         camera.near = Math.max(0.05, radius / 400);
         camera.far = Math.max(3000, radius * 60);
@@ -1781,6 +1921,51 @@
           if (obj.name) parts[obj.name] = obj;
         });
       });
+
+      /* أزرار التحكم المستقلة في الليدات */
+      document.getElementById('btnLedIndoor').onclick = () => {
+        state.leds.indoor = !state.leds.indoor;
+        soundEngine.playClick(state.leds.indoor);
+        applyAllLedsState();
+      };
+
+      document.getElementById('btnLedBack').onclick = () => {
+        state.leds.back = !state.leds.back;
+        soundEngine.playClick(state.leds.back);
+        applyAllLedsState();
+      };
+
+      document.getElementById('btnLedDoor').onclick = () => {
+        state.leds.door = !state.leds.door;
+        soundEngine.playClick(state.leds.door);
+        applyAllLedsState();
+      };
+
+      document.getElementById('btnLedGarage').onclick = () => {
+        state.leds.garage = !state.leds.garage;
+        soundEngine.playClick(state.leds.garage);
+        applyAllLedsState();
+      };
+
+      document.getElementById('btnLedNight').onclick = () => {
+        state.leds.night = !state.leds.night;
+        soundEngine.playClick(state.leds.night);
+        applyAllLedsState();
+      };
+
+      document.getElementById('btnLedAll').onclick = () => {
+        const allOn = Object.values(state.leds).every(Boolean);
+        const nextVal = !allOn;
+        state.leds.indoor = nextVal;
+        state.leds.back = nextVal;
+        state.leds.door = nextVal;
+        state.leds.garage = nextVal;
+        state.leds.night = nextVal;
+        soundEngine.playClick(nextVal);
+        applyAllLedsState();
+      };
+
+      syncLedsZoneUI();
 
       document.getElementById('camOverview').onclick = () => {
         soundEngine.playClick(true);
@@ -1838,20 +2023,24 @@
 
       document.getElementById('btnDoor').onclick = () => {
         state.doorOpen = !state.doorOpen;
+        state.leds.door = state.doorOpen;
         soundEngine.playClick(state.doorOpen);
         const badge = document.getElementById('doorBadge');
         badge.textContent = state.doorOpen ? 'OPEN' : 'CLOSED';
         badge.className = state.doorOpen ? 'badge ok' : 'badge';
         setEmissive('front_door_led', 0x38bdf8, state.doorOpen ? 2.5 : 0);
+        syncLedsZoneUI();
       };
 
       document.getElementById('btnGarage').onclick = () => {
         state.garageOpen = !state.garageOpen;
+        state.leds.garage = state.garageOpen;
         soundEngine.playClick(state.garageOpen);
         const badge = document.getElementById('garageBadge');
         badge.textContent = state.garageOpen ? 'OPEN' : 'DOWN';
         badge.className = state.garageOpen ? 'badge ok' : 'badge';
         setEmissive('garage_led', 0x22c55e, state.garageOpen ? 2.5 : 0);
+        syncLedsZoneUI();
       };
 
       const tankSlider = document.getElementById('tankSlider');
@@ -1904,6 +2093,7 @@
 
       document.getElementById('btnNight').onclick = () => {
         state.nightMode = !state.nightMode;
+        state.leds.night = state.nightMode;
         soundEngine.playClick(state.nightMode);
         const badge = document.getElementById('nightBadge');
         badge.textContent = state.nightMode ? 'NIGHT ON' : 'DAY';
@@ -1916,6 +2106,7 @@
         ['night_light_1', 'night_light_2', 'night_light_3', 'night_light_4'].forEach((id) => {
           setEmissive(id, 0xfde047, state.nightMode ? 3.0 : 0);
         });
+        syncLedsZoneUI();
         syncHudChips();
       };
 
