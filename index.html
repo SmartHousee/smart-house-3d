@@ -797,6 +797,7 @@
       }
     }
   </style>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script type="importmap">
     {
       "imports": {
@@ -883,6 +884,7 @@
       <div class="hud-tags">
         <span id="hudEnvChip" class="mini-chip">DAY</span>
         <span id="hudSecChip" class="mini-chip">PERIMETER OK</span>
+        <span id="hudMqttChip" class="mini-chip">MQTT: CONNECTING</span>
       </div>
     </div>
 
@@ -1004,6 +1006,41 @@
 
     const TELEGRAM_BOT_TOKEN = '9185512107:AAGgXVsdqhI29tt7sThzKHivujUo90noQS8';
     const TELEGRAM_CHAT_ID = '5448245666';
+
+    const MQTT_CONFIG = {
+      url: 'wss://fa0f611d.ala.eu-central-1.emqxsl.com:8084/mqtt',
+      username: 'home',
+      password: 'mahe',
+      topics: {
+        mode: 'smart_house/mode',
+        indoorLed: 'smart_house/leds/indoor',
+        backLed: 'smart_house/leds/back',
+        doorLed: 'smart_house/leds/door',
+        garageLed: 'smart_house/leds/garage',
+        nightLed: 'smart_house/leds/night',
+        door: 'smart_house/door',
+        garage: 'smart_house/garage',
+        pump: 'smart_house/pump',
+        tank: 'smart_house/tank',
+        radarAlert: 'smart_house/radar/alert',
+        fire: 'smart_house/fire'
+      }
+    };
+
+    let mqttClient = null;
+    let mqttConnected = false;
+
+    function updateMqttChip(label, color) {
+      const chip = document.getElementById('hudMqttChip');
+      if (!chip) return;
+      chip.textContent = label;
+      chip.style.color = color || '#cbd5e1';
+    }
+
+    function publishMqtt(topic, payload, retain = true) {
+      if (!mqttClient || !mqttConnected) return;
+      mqttClient.publish(topic, String(payload), { qos: 0, retain });
+    }
 
     let generatedOtp = null;
 
@@ -1825,6 +1862,14 @@
         syncLedsZoneUI();
       }
 
+      function publishLedsState() {
+        publishMqtt(MQTT_CONFIG.topics.indoorLed, state.leds.indoor ? 'ON' : 'OFF');
+        publishMqtt(MQTT_CONFIG.topics.backLed, state.leds.back ? 'ON' : 'OFF');
+        publishMqtt(MQTT_CONFIG.topics.doorLed, state.leds.door ? 'ON' : 'OFF');
+        publishMqtt(MQTT_CONFIG.topics.garageLed, state.leds.garage ? 'ON' : 'OFF');
+        publishMqtt(MQTT_CONFIG.topics.nightLed, state.leds.night ? 'ON' : 'OFF');
+      }
+
       function syncSoundButtons() {
         soundToggleBtn.textContent = soundEngine.enabled ? 'SFX ON' : 'SFX OFF';
         soundToggleBtn.classList.toggle('muted', !soundEngine.enabled);
@@ -2005,6 +2050,227 @@
         );
       }
 
+      function setDoorState(open, fromMqtt = false) {
+        state.doorOpen = Boolean(open);
+        state.leds.door = state.doorOpen;
+        if (!fromMqtt) soundEngine.playClick(state.doorOpen);
+        const badge = document.getElementById('doorBadge');
+        badge.textContent = state.doorOpen ? 'OPEN' : 'CLOSED';
+        badge.className = state.doorOpen ? 'badge ok' : 'badge';
+        setEmissive('front_door_led', 0x38bdf8, state.doorOpen ? 2.5 : 0);
+        syncLedsZoneUI();
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.door, state.doorOpen ? 'OPEN' : 'CLOSED');
+          publishMqtt(MQTT_CONFIG.topics.doorLed, state.leds.door ? 'ON' : 'OFF');
+        }
+      }
+
+      function setGarageState(open, fromMqtt = false) {
+        state.garageOpen = Boolean(open);
+        state.leds.garage = state.garageOpen;
+        if (!fromMqtt) soundEngine.playClick(state.garageOpen);
+        const badge = document.getElementById('garageBadge');
+        badge.textContent = state.garageOpen ? 'OPEN' : 'DOWN';
+        badge.className = state.garageOpen ? 'badge ok' : 'badge';
+        setEmissive('garage_led', 0x22c55e, state.garageOpen ? 2.5 : 0);
+        syncLedsZoneUI();
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.garage, state.garageOpen ? 'OPEN' : 'DOWN');
+          publishMqtt(MQTT_CONFIG.topics.garageLed, state.leds.garage ? 'ON' : 'OFF');
+        }
+      }
+
+      const tankSlider = document.getElementById('tankSlider');
+      const tankBadge = document.getElementById('tankBadge');
+
+      function setTankLevel(val, fromMqtt = false) {
+        const clamped = Math.max(0, Math.min(100, Number(val)));
+        if (Number.isNaN(clamped)) return;
+        state.tankLevel = clamped;
+        tankSlider.value = String(clamped);
+        if (state.tankLevel <= 20) {
+          tankBadge.textContent = `LOW ${state.tankLevel}%!`;
+          tankBadge.className = 'badge warn';
+          state.pumpOn = false;
+          setEmissive('tank_level_sensor', 0xef4444, 2.5);
+          updatePumpVisuals();
+          if (!fromMqtt) soundEngine.playLowWaterWarning();
+        } else {
+          tankBadge.textContent = `${state.tankLevel}%`;
+          tankBadge.className = 'badge ok';
+          setEmissive('tank_level_sensor', 0x000000, 0);
+        }
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.tank, String(state.tankLevel));
+        }
+      }
+
+      function setPumpState(on, fromMqtt = false) {
+        const nextOn = Boolean(on);
+        if (nextOn && state.tankLevel <= 20) {
+          if (!fromMqtt) {
+            soundEngine.playLowWaterWarning();
+            alert('Water tank is at or below 20%! Refill tank first.');
+          }
+          return;
+        }
+        state.pumpOn = nextOn;
+        updatePumpVisuals();
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.pump, state.pumpOn ? 'ON' : 'OFF');
+        }
+      }
+
+      function setRadarAlertState(alertActive, fromMqtt = false) {
+        state.radarAlert = Boolean(alertActive);
+        if (!fromMqtt) {
+          if (state.radarAlert) soundEngine.playRadarAlert();
+          else soundEngine.playClick(false);
+        }
+        const badge = document.getElementById('radarBadge');
+        badge.textContent = state.radarAlert ? 'INTRUDER!' : 'SCANNING';
+        badge.className = state.radarAlert ? 'badge warn' : 'badge';
+        setEmissive('radar_us_1', 0xf97316, state.radarAlert ? 2.5 : 0);
+        setEmissive('radar_us_2', 0xf97316, state.radarAlert ? 2.5 : 0);
+        syncHudChips();
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.radarAlert, state.radarAlert ? 'ON' : 'OFF');
+        }
+      }
+
+      function setNightModeState(enabled, fromMqtt = false) {
+        state.nightMode = Boolean(enabled);
+        state.leds.night = state.nightMode;
+        state.leds.indoor = state.nightMode;
+        state.leds.back = state.nightMode;
+        if (!fromMqtt) soundEngine.playClick(state.nightMode);
+
+        const badge = document.getElementById('nightBadge');
+        badge.textContent = state.nightMode ? 'NIGHT ON' : 'DAY';
+        badge.className = state.nightMode ? 'badge ok' : 'badge';
+
+        ambient.intensity = state.nightMode ? 0.4 : 1.25;
+        dirLight.intensity = state.nightMode ? 0.5 : 2.0;
+        scene.background.setHex(state.nightMode ? 0x03060f : 0x090f1d);
+
+        applyAllLedsState();
+        syncHudChips();
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.mode, state.nightMode ? 'night' : 'day');
+          publishLedsState();
+        }
+      }
+
+      function setFireEmergencyState(active, fromMqtt = false) {
+        state.fireEmergency = Boolean(active);
+        soundEngine.setFireAlarm(state.fireEmergency);
+        const badge = document.getElementById('fireBadge');
+        const banner = document.getElementById('emergencyBanner');
+
+        badge.textContent = state.fireEmergency ? 'EMERGENCY!' : 'NORMAL';
+        badge.className = state.fireEmergency ? 'badge warn' : 'badge ok';
+        banner.style.display = state.fireEmergency ? 'block' : 'none';
+
+        setEmissive('fire_sensor_1', 0xef4444, state.fireEmergency ? 3.5 : 0);
+        setEmissive('fire_sensor_2', 0xef4444, state.fireEmergency ? 3.5 : 0);
+
+        if (state.fireEmergency && !state.doorOpen) {
+          setDoorState(true, fromMqtt);
+        }
+        syncHudChips();
+        if (!fromMqtt) {
+          publishMqtt(MQTT_CONFIG.topics.fire, state.fireEmergency ? 'ON' : 'OFF');
+        }
+      }
+
+      function connectMqttBroker() {
+        if (typeof window.mqtt === 'undefined') {
+          updateMqttChip('MQTT: NO LIB', '#fda4af');
+          return;
+        }
+        if (mqttClient) return;
+
+        updateMqttChip('MQTT: CONNECTING', '#7dd3fc');
+        const clientId = `smart_house_web_${Math.random().toString(16).slice(2, 10)}`;
+
+        mqttClient = window.mqtt.connect(MQTT_CONFIG.url, {
+          clientId,
+          username: MQTT_CONFIG.username,
+          password: MQTT_CONFIG.password,
+          clean: true,
+          reconnectPeriod: 4000,
+          connectTimeout: 8000
+        });
+
+        mqttClient.on('connect', () => {
+          mqttConnected = true;
+          updateMqttChip('MQTT: CONNECTED', '#6ee7b7');
+          Object.values(MQTT_CONFIG.topics).forEach((t) => {
+            mqttClient.subscribe(t, { qos: 0 });
+          });
+        });
+
+        mqttClient.on('reconnect', () => {
+          mqttConnected = false;
+          updateMqttChip('MQTT: RECONNECTING', '#fde047');
+        });
+
+        mqttClient.on('offline', () => {
+          mqttConnected = false;
+          updateMqttChip('MQTT: OFFLINE', '#fda4af');
+        });
+
+        mqttClient.on('error', () => {
+          mqttConnected = false;
+          updateMqttChip('MQTT: AUTH/ERR', '#fda4af');
+        });
+
+        mqttClient.on('message', (topic, messageBuffer) => {
+          const raw = messageBuffer.toString().trim();
+          const upper = raw.toUpperCase();
+          const lower = raw.toLowerCase();
+
+          if (topic === MQTT_CONFIG.topics.mode) {
+            if (lower === 'night' || upper === 'ON' || raw === '1') {
+              setNightModeState(true, true);
+            } else if (lower === 'day' || upper === 'OFF' || raw === '0') {
+              setNightModeState(false, true);
+            }
+          } else if (topic === MQTT_CONFIG.topics.indoorLed) {
+            state.leds.indoor = upper === 'ON' || raw === '1';
+            applyAllLedsState();
+          } else if (topic === MQTT_CONFIG.topics.backLed) {
+            state.leds.back = upper === 'ON' || raw === '1';
+            applyAllLedsState();
+          } else if (topic === MQTT_CONFIG.topics.doorLed) {
+            state.leds.door = upper === 'ON' || raw === '1';
+            setEmissive('front_door_led', 0x38bdf8, state.leds.door ? 2.5 : 0);
+            syncLedsZoneUI();
+          } else if (topic === MQTT_CONFIG.topics.garageLed) {
+            state.leds.garage = upper === 'ON' || raw === '1';
+            setEmissive('garage_led', 0x22c55e, state.leds.garage ? 2.5 : 0);
+            syncLedsZoneUI();
+          } else if (topic === MQTT_CONFIG.topics.nightLed) {
+            state.leds.night = upper === 'ON' || raw === '1';
+            applyAllLedsState();
+          } else if (topic === MQTT_CONFIG.topics.door) {
+            setDoorState(upper === 'OPEN' || upper === 'ON' || raw === '1', true);
+          } else if (topic === MQTT_CONFIG.topics.garage) {
+            setGarageState(upper === 'OPEN' || upper === 'ON' || raw === '1', true);
+          } else if (topic === MQTT_CONFIG.topics.pump) {
+            setPumpState(upper === 'ON' || raw === '1', true);
+          } else if (topic === MQTT_CONFIG.topics.tank) {
+            setTankLevel(raw, true);
+          } else if (topic === MQTT_CONFIG.topics.radarAlert) {
+            setRadarAlertState(upper === 'ON' || upper === 'ALERT' || raw === '1', true);
+          } else if (topic === MQTT_CONFIG.topics.fire) {
+            setFireEmergencyState(upper === 'ON' || upper === 'EMERGENCY' || raw === '1', true);
+          }
+        });
+      }
+
+      connectMqttBroker();
+
       const loader = new GLTFLoader();
       loader.load('./smart_house.glb', (gltf) => {
         const model = gltf.scene;
@@ -2033,30 +2299,35 @@
         state.leds.indoor = !state.leds.indoor;
         soundEngine.playClick(state.leds.indoor);
         applyAllLedsState();
+        publishMqtt(MQTT_CONFIG.topics.indoorLed, state.leds.indoor ? 'ON' : 'OFF');
       };
 
       document.getElementById('btnLedBack').onclick = () => {
         state.leds.back = !state.leds.back;
         soundEngine.playClick(state.leds.back);
         applyAllLedsState();
+        publishMqtt(MQTT_CONFIG.topics.backLed, state.leds.back ? 'ON' : 'OFF');
       };
 
       document.getElementById('btnLedDoor').onclick = () => {
         state.leds.door = !state.leds.door;
         soundEngine.playClick(state.leds.door);
         applyAllLedsState();
+        publishMqtt(MQTT_CONFIG.topics.doorLed, state.leds.door ? 'ON' : 'OFF');
       };
 
       document.getElementById('btnLedGarage').onclick = () => {
         state.leds.garage = !state.leds.garage;
         soundEngine.playClick(state.leds.garage);
         applyAllLedsState();
+        publishMqtt(MQTT_CONFIG.topics.garageLed, state.leds.garage ? 'ON' : 'OFF');
       };
 
       document.getElementById('btnLedNight').onclick = () => {
         state.leds.night = !state.leds.night;
         soundEngine.playClick(state.leds.night);
         applyAllLedsState();
+        publishMqtt(MQTT_CONFIG.topics.nightLed, state.leds.night ? 'ON' : 'OFF');
       };
 
       document.getElementById('btnLedAll').onclick = () => {
@@ -2069,6 +2340,7 @@
         state.leds.night = nextVal;
         soundEngine.playClick(nextVal);
         applyAllLedsState();
+        publishLedsState();
       };
 
       syncLedsZoneUI();
@@ -2128,53 +2400,19 @@
       };
 
       document.getElementById('btnDoor').onclick = () => {
-        state.doorOpen = !state.doorOpen;
-        state.leds.door = state.doorOpen;
-        soundEngine.playClick(state.doorOpen);
-        const badge = document.getElementById('doorBadge');
-        badge.textContent = state.doorOpen ? 'OPEN' : 'CLOSED';
-        badge.className = state.doorOpen ? 'badge ok' : 'badge';
-        setEmissive('front_door_led', 0x38bdf8, state.doorOpen ? 2.5 : 0);
-        syncLedsZoneUI();
+        setDoorState(!state.doorOpen, false);
       };
 
       document.getElementById('btnGarage').onclick = () => {
-        state.garageOpen = !state.garageOpen;
-        state.leds.garage = state.garageOpen;
-        soundEngine.playClick(state.garageOpen);
-        const badge = document.getElementById('garageBadge');
-        badge.textContent = state.garageOpen ? 'OPEN' : 'DOWN';
-        badge.className = state.garageOpen ? 'badge ok' : 'badge';
-        setEmissive('garage_led', 0x22c55e, state.garageOpen ? 2.5 : 0);
-        syncLedsZoneUI();
+        setGarageState(!state.garageOpen, false);
       };
 
-      const tankSlider = document.getElementById('tankSlider');
-      const tankBadge = document.getElementById('tankBadge');
       tankSlider.oninput = () => {
-        state.tankLevel = Number(tankSlider.value);
-        if (state.tankLevel <= 20) {
-          tankBadge.textContent = `LOW ${state.tankLevel}%!`;
-          tankBadge.className = 'badge warn';
-          state.pumpOn = false;
-          setEmissive('tank_level_sensor', 0xef4444, 2.5);
-          updatePumpVisuals();
-          soundEngine.playLowWaterWarning();
-        } else {
-          tankBadge.textContent = `${state.tankLevel}%`;
-          tankBadge.className = 'badge ok';
-          setEmissive('tank_level_sensor', 0x000000, 0);
-        }
+        setTankLevel(tankSlider.value, false);
       };
 
       document.getElementById('btnPump').onclick = () => {
-        if (state.tankLevel <= 20) {
-          soundEngine.playLowWaterWarning();
-          alert('Water tank is at or below 20%! Refill tank first.');
-          return;
-        }
-        state.pumpOn = !state.pumpOn;
-        updatePumpVisuals();
+        setPumpState(!state.pumpOn, false);
       };
 
       document.getElementById('btnRadarSweep').onclick = () => {
@@ -2183,55 +2421,15 @@
       };
 
       document.getElementById('btnPerimeterAlert').onclick = () => {
-        state.radarAlert = !state.radarAlert;
-        if (state.radarAlert) {
-          soundEngine.playRadarAlert();
-        } else {
-          soundEngine.playClick(false);
-        }
-        const badge = document.getElementById('radarBadge');
-        badge.textContent = state.radarAlert ? 'INTRUDER!' : 'SCANNING';
-        badge.className = state.radarAlert ? 'badge warn' : 'badge';
-        setEmissive('radar_us_1', 0xf97316, state.radarAlert ? 2.5 : 0);
-        setEmissive('radar_us_2', 0xf97316, state.radarAlert ? 2.5 : 0);
-        syncHudChips();
+        setRadarAlertState(!state.radarAlert, false);
       };
 
       document.getElementById('btnNight').onclick = () => {
-        state.nightMode = !state.nightMode;
-        state.leds.night = state.nightMode;
-        state.leds.indoor = state.nightMode;
-        state.leds.back = state.nightMode;
-        soundEngine.playClick(state.nightMode);
-        const badge = document.getElementById('nightBadge');
-        badge.textContent = state.nightMode ? 'NIGHT ON' : 'DAY';
-        badge.className = state.nightMode ? 'badge ok' : 'badge';
-
-        ambient.intensity = state.nightMode ? 0.4 : 1.25;
-        dirLight.intensity = state.nightMode ? 0.5 : 2.0;
-        scene.background.setHex(state.nightMode ? 0x03060f : 0x090f1d);
-
-        applyAllLedsState();
-        syncHudChips();
+        setNightModeState(!state.nightMode, false);
       };
 
       document.getElementById('btnFire').onclick = () => {
-        state.fireEmergency = !state.fireEmergency;
-        soundEngine.setFireAlarm(state.fireEmergency);
-        const badge = document.getElementById('fireBadge');
-        const banner = document.getElementById('emergencyBanner');
-
-        badge.textContent = state.fireEmergency ? 'EMERGENCY!' : 'NORMAL';
-        badge.className = state.fireEmergency ? 'badge warn' : 'badge ok';
-        banner.style.display = state.fireEmergency ? 'block' : 'none';
-
-        setEmissive('fire_sensor_1', 0xef4444, state.fireEmergency ? 3.5 : 0);
-        setEmissive('fire_sensor_2', 0xef4444, state.fireEmergency ? 3.5 : 0);
-
-        if (state.fireEmergency && !state.doorOpen) {
-          document.getElementById('btnDoor').click();
-        }
-        syncHudChips();
+        setFireEmergencyState(!state.fireEmergency, false);
       };
 
       syncHudChips();
@@ -2299,19 +2497,3 @@
   </script>
 </body>
 </html>
-```[cite: 3]
-
-### خطوات سريعة للتحقق بعد استبدال الكود:
-
-<Steps>
-  <Step subtitle="فتح الصفحة بعد الحفظ" title="اختبار تشغيل الواجهة والـ 3D">
-    احفظ الملف باسم `index.html` بجانب `smart_house.glb`، وافتح الصفحة وسجّل الدخول وتأكد من ظهور المشهد ثلاثي الأبعاد دون رسائل خطأ[cite: 3].
-    *Verification:* تحميل الموديل وظهور لوحة التحكم والرادار بوضوح في المتصفح[cite: 3].
-  </Step>
-  <Step subtitle="الضغط على زر Night Mode" title="التحقق من إضاءة الليدين الأخيرين">
-    اضغط على `Toggle Night Mode` وتابع إضاءة المشهد والليد الداخلي وليد الضهر وحالة أزرار `LEDs Zone`[cite: 3].
-    *Verification:* انخفاض إضاءة المشهد لوضع الليل وتشغيل الليد الداخلي وليد الضهر مع تحديث حالة الأزرار[cite: 3].
-  </Step>
-</Steps>
-
-لو ظهر أي خطأ في المتصفح (افتح `F12` ثم `Console`)، ابعتلي نص الخطأ هنا وهنعالجه فوراً.
