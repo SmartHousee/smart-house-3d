@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart House 3D Digital Twin</title>
+  <style>
+    :root {
+      --bg-dark: #060911;
+      --surface: rgba(15, 23, 42, 0.84);
+      --surface-card: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --ok: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg-dark);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+    }
+
+    /* صفحة تسجيل الدخول واسترجاع الباسورد */
+    #loginScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(34, 211, 238, 0.14), transparent 45%),
+        linear-gradient(160deg, #090f1d 0%, #050811 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 385px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .login-box h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sys-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(6, 10, 18, 0.88);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input.has-toggle {
+      padding-right: 56px;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      width: auto !important;
+      margin: 0 !important;
+      padding: 4px 8px !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      background: rgba(51, 65, 85, 0.75) !important;
+      color: #cbd5e1 !important;
+      border-radius: 7px !important;
+    }
+
+    .toggle-pass:hover {
+      background: rgba(71, 85, 105, 0.95) !important;
+      color: #fff !important;
+    }
+
+    .form-actions-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -4px;
+      margin-bottom: 14px;
+    }
+
+    .link-btn {
+      background: none !important;
+      border: none !important;
+      color: var(--accent) !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: auto !important;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+      color: var(--accent-2) !important;
+    }
+
+    .msg-box {
+      display: none;
+      margin-bottom: 13px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .msg-error {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .msg-info {
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .msg-success {
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+    }
+
+    .primary-submit {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .primary-submit:hover { filter: brightness(1.08); }
+    .primary-submit:active { transform: scale(0.99); }
+
+    #recoveryView { display: none; }
+    #otpStep { display: none; }
+
+    .back-row {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* واجهة الداشبورد المطورة */
+    #appUI { display: none; }
+
+    #hud {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    #hud b {
+      color: var(--accent);
+      font-size: 13.5px;
+    }
+
+    .hud-tags {
+      margin-top: 6px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    #showPanelBtn {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 11;
+      width: auto;
+      margin: 0;
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    #panel {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 312px;
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 15px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    #panel.hidden-panel { display: none; }
+
+    #panel::-webkit-scrollbar { width: 5px; }
+    #panel::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      gap: 8px;
+    }
+
+    #panel h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .panel-top-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .top-small-btn {
+      width: auto;
+      margin: 0;
+      padding: 5px 9px;
+      font-size: 11px;
+      background: rgba(51, 65, 85, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+    }
+
+    .top-small-btn:hover { background: rgba(71, 85, 105, 0.95); }
+
+    .card {
+      background: var(--surface-card);
+      padding: 11px 12px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: rgba(148, 163, 184, 0.28); }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 5px;
+      font-size: 12px;
+      transition: background 0.18s, transform 0.12s;
+    }
+
+    button:active { transform: scale(0.99); }
+
+    .cam-grid button {
+      margin-top: 0;
+      background: rgba(51, 65, 85, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .cam-grid button:hover { background: rgba(71, 85, 105, 0.95); }
+
+    .cam-grid button.active-cam {
+      background: rgba(2, 132, 199, 0.35);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    button:hover { background: var(--primary-hover); }
+    button.danger { background: var(--danger); }
+    button.danger:hover { background: var(--danger-hover); }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 6px 0 4px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(51, 65, 85, 0.9);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .badge.warn { background: var(--danger); color: #fff; }
+    .badge.ok { background: var(--ok); color: #fff; }
+
+    #emergencyBanner {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(254, 202, 202, 0.4);
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.75);
+      text-align: center;
+    }
+
+    #radarWidget {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 12;
+      background: rgba(8, 18, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 11px 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(16, 185, 129, 0.14);
+      text-align: center;
+    }
+
+    #radarHeader {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #4ade80;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #radarCanvas {
+      display: block;
+      border-radius: 50%;
+      background: radial-gradient(circle, #062818 0%, #03130c 75%, #010805 100%);
+      border: 2px solid rgba(74, 222, 128, 0.55);
+    }
+
+    #radarFooter {
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #86efac;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      #hud { display: none; }
+      #panel {
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-height: 45vh;
+        padding: 11px;
+        border-radius: 15px;
+      }
+      #radarWidget {
+        top: 10px;
+        bottom: auto;
+        left: 10px;
+        padding: 8px 10px;
+        border-radius: 14px;
+      }
+      #radarCanvas {
+        width: 102px;
+        height: 102px;
+      }
+      #emergencyBanner {
+        top: 10px;
+        bottom: auto;
+        left: 124px;
+        right: 10px;
+        transform: none;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- شاشة تسجيل الدخول واسترجاع الباسورد -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <div class="login-brand">
+        <div class="brand-left">
+          <span class="login-dot"></span>
+          <h2 id="authTitle">Smart House Login</h2>
+        </div>
+        <span class="sys-pill">3D TWIN</span>
+      </div>
+
+      <!-- نموذج تسجيل الدخول -->
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input id="password" class="has-toggle" type="password" required autocomplete="new-password" />
+            <button id="togglePassBtn" class="toggle-pass" type="button">Show</button>
+          </div>
+        </div>
+        <div class="form-actions-row">
+          <button id="openRecoveryBtn" class="link-btn" type="button">Forgot Password?</button>
+        </div>
+        <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
+        <div id="loginSuccess" class="msg-box msg-success">Password updated. Sign in with your new password.</div>
+        <button id="loginBtn" class="primary-submit" type="submit">Sign In</button>
+      </form>
+
+      <!-- نموذج استرجاع الباسورد برقم التليفون وكود التحقق -->
+      <div id="recoveryView">
+        <div class="field">
+          <label for="recoveryPhone">Phone Number</label>
+          <input id="recoveryPhone" type="tel" autocomplete="off" />
+        </div>
+        <button id="sendCodeBtn" class="primary-submit" type="button">Send Code via Telegram</button>
+
+        <div id="otpStep" style="margin-top: 14px;">
+          <div class="field">
+            <label for="otpCode">Verification Code (6 Digits)</label>
+            <input id="otpCode" type="text" maxlength="6" inputmode="numeric" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="newPassword">New Password</label>
+            <input id="newPassword" type="password" autocomplete="new-password" />
+          </div>
+          <button id="resetPassBtn" class="primary-submit" type="button">Reset Password</button>
+        </div>
+
+        <div id="recoveryMsg" class="msg-box" style="margin-top: 12px;"></div>
+
+        <div class="back-row">
+          <button id="backToLoginBtn" class="link-btn" type="button">Back to Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- واجهة التحكم والموديل -->
+  <div id="appUI">
+    <div id="hud">
+      <b>Smart House 3D Digital Twin</b><br />
+      Drag: Rotate & Pan | Pinch / Scroll: Zoom
+      <div class="hud-tags">
+        <span id="hudEnvChip" class="mini-chip">DAY</span>
+        <span id="hudSecChip" class="mini-chip">PERIMETER OK</span>
+      </div>
+    </div>
+
+    <button id="showPanelBtn" type="button">Controls</button>
+
+    <div id="radarWidget">
+      <div id="radarHeader">
+        <span>RADAR SCOPE</span>
+        <span id="radarScopeStatus" style="color:#4ade80;">ACTIVE</span>
+      </div>
+      <canvas id="radarCanvas" width="164" height="164"></canvas>
+      <div id="radarFooter">
+        <span id="radarDegText">0°</span>
+        <span id="radarTargetText">NO TARGET</span>
+      </div>
+    </div>
+
+    <div id="panel">
+      <div class="panel-top">
+        <h3>Control & Simulation Panel</h3>
+        <div class="panel-top-btns">
+          <button id="hidePanelBtn" class="top-small-btn" type="button">Hide</button>
+          <button id="logoutBtn" class="top-small-btn" type="button">Logout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>0. Camera Angles</span><span class="badge">VIEWS</span></div>
+        <div class="cam-grid">
+          <button id="camOverview" class="active-cam">Overview</button>
+          <button id="camFront">Front / Door</button>
+          <button id="camGarage">Garage</button>
+          <button id="camGarden">Garden & Tank</button>
+          <button id="camTop">Top / Roof</button>
+          <button id="camReset">Reset View</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>1. Front Door & LED</span><span id="doorBadge" class="badge">CLOSED</span></div>
+        <button id="btnDoor">Toggle Door + Approach LED</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>2. Garage Boom Arm</span><span id="garageBadge" class="badge">DOWN</span></div>
+        <button id="btnGarage">Toggle Garage Gate</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>3. Water Tank & Pump</span>
+          <span>
+            <span id="tankBadge" class="badge ok">75%</span>
+            <span id="pumpBadge" class="badge">PUMP OFF</span>
+          </span>
+        </div>
+        <input id="tankSlider" type="range" min="0" max="100" value="75" />
+        <button id="btnPump">Toggle Irrigation Pump</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>4. Perimeter Radar</span><span id="radarBadge" class="badge">SCANNING</span></div>
+        <button id="btnRadarSweep">Pause / Resume Radar</button>
+        <button id="btnPerimeterAlert">Test Perimeter Intrusion</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>5. Night Mode LEDs</span><span id="nightBadge" class="badge">DAY</span></div>
+        <button id="btnNight">Toggle Night Mode</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>6. Fire / Emergency</span><span id="fireBadge" class="badge ok">NORMAL</span></div>
+        <button id="btnFire" class="danger">Trigger Emergency Mode</button>
+      </div>
+    </div>
+
+    <div id="emergencyBanner">EMERGENCY MODE ACTIVE — FIRE DETECTED!</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const AUTH_USER = 'home';
+    let currentPassword = 'mahe';
+    const RECOVERY_PHONE = '01507209310';
+
+    const TELEGRAM_BOT_TOKEN = '9185512107:AAGgXVsdqhI29tt7sThzKHivujUo90noQS8';
+    const TELEGRAM_CHAT_ID = '5448245666';
+
+    let generatedOtp = null;
+
+    const loginScreen = document.getElementById('loginScreen');
+    const appUI = document.getElementById('appUI');
+    const authTitle = document.getElementById('authTitle');
+    const loginForm = document.getElementById('loginForm');
+    const recoveryView = document.getElementById('recoveryView');
+    const loginError = document.getElementById('loginError');
+    const loginSuccess = document.getElementById('loginSuccess');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+
+    const recoveryPhoneInput = document.getElementById('recoveryPhone');
+    const sendCodeBtn = document.getElementById('sendCodeBtn');
+    const otpStep = document.getElementById('otpStep');
+    const otpCodeInput = document.getElementById('otpCode');
+    const newPasswordInput = document.getElementById('newPassword');
+    const resetPassBtn = document.getElementById('resetPassBtn');
+    const recoveryMsg = document.getElementById('recoveryMsg');
+
+    function clearAuthFields() {
+      usernameInput.value = '';
+      passwordInput.value = '';
+      passwordInput.type = 'password';
+      togglePassBtn.textContent = 'Show';
+      recoveryPhoneInput.value = '';
+      otpCodeInput.value = '';
+      newPasswordInput.value = '';
+      loginError.style.display = 'none';
+      recoveryMsg.style.display = 'none';
+    }
+
+    function showRecoveryMsg(text, type) {
+      recoveryMsg.className = `msg-box msg-${type}`;
+      recoveryMsg.textContent = text;
+      recoveryMsg.style.display = 'block';
+    }
+
+    clearAuthFields();
+
+    togglePassBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePassBtn.textContent = isHidden ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('openRecoveryBtn').addEventListener('click', () => {
+      loginForm.style.display = 'none';
+      recoveryView.style.display = 'block';
+      authTitle.textContent = 'Password Recovery';
+      otpStep.style.display = 'none';
+      generatedOtp = null;
+      recoveryPhoneInput.value = '';
+      otpCodeInput.value = '';
+      newPasswordInput.value = '';
+      recoveryMsg.style.display = 'none';
+      loginSuccess.style.display = 'none';
+    });
+
+    document.getElementById('backToLoginBtn').addEventListener('click', () => {
+      recoveryView.style.display = 'none';
+      loginForm.style.display = 'block';
+      authTitle.textContent = 'Smart House Login';
+      clearAuthFields();
+    });
+
+    function normalizePhone(phone) {
+      return phone.replace(/\s+/g, '').replace(/^(\+20|0020)/, '0');
+    }
+
+    async function sendOtpToTelegram(code, phone) {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+        return { sent: false, detail: 'Missing token or chat ID.' };
+      }
+      const text = `Smart House Verification Code: ${code}\nPhone: ${phone}`;
+      const url = `https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN.trim())}/sendMessage`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID.trim(), text })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        return { sent: false, detail: data?.description || `HTTP ${res.status}` };
+      }
+      return { sent: true };
+    }
+
+    sendCodeBtn.addEventListener('click', async () => {
+      const enteredPhone = normalizePhone(recoveryPhoneInput.value.trim());
+      if (!enteredPhone) {
+        showRecoveryMsg('Please enter your registered phone number.', 'error');
+        return;
+      }
+      if (enteredPhone !== normalizePhone(RECOVERY_PHONE)) {
+        showRecoveryMsg('Phone number does not match the registered number.', 'error');
+        return;
+      }
+
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      otpStep.style.display = 'block';
+      otpCodeInput.value = '';
+      newPasswordInput.value = '';
+
+      try {
+        const result = await sendOtpToTelegram(generatedOtp, enteredPhone);
+        if (result.sent) {
+          showRecoveryMsg('Verification code sent to your Telegram.', 'info');
+        } else {
+          showRecoveryMsg(`Telegram error: ${result.detail}`, 'error');
+        }
+      } catch (err) {
+        showRecoveryMsg(`Network/CORS error: ${err?.message || 'Failed to fetch'}`, 'error');
+      }
+    });
+
+    resetPassBtn.addEventListener('click', () => {
+      const code = otpCodeInput.value.trim();
+      const nextPass = newPasswordInput.value;
+      if (!generatedOtp) {
+        showRecoveryMsg('Request a verification code first.', 'error');
+        return;
+      }
+      if (code !== generatedOtp) {
+        showRecoveryMsg('Invalid verification code.', 'error');
+        return;
+      }
+      if (!nextPass || nextPass.length < 3) {
+        showRecoveryMsg('Enter a valid new password (at least 3 characters).', 'error');
+        return;
+      }
+      currentPassword = nextPass;
+      generatedOtp = null;
+      recoveryView.style.display = 'none';
+      loginForm.style.display = 'block';
+      authTitle.textContent = 'Smart House Login';
+      clearAuthFields();
+      loginSuccess.style.display = 'block';
+    });
+
+    let sceneInitialized = false;
+
+    function unlockApp() {
+      loginScreen.style.display = 'none';
+      appUI.style.display = 'block';
+      if (!sceneInitialized) {
+        sceneInitialized = true;
+        initSmartHouse();
+      } else {
+        window.dispatchEvent(new Event('resize'));
+      }
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = usernameInput.value.trim();
+      const p = passwordInput.value;
+      if (u === AUTH_USER && p === currentPassword) {
+        loginError.style.display = 'none';
+        loginSuccess.style.display = 'none';
+        unlockApp();
+      } else {
+        loginSuccess.style.display = 'none';
+        loginError.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      appUI.style.display = 'none';
+      loginScreen.style.display = 'flex';
+      recoveryView.style.display = 'none';
+      loginForm.style.display = 'block';
+      authTitle.textContent = 'Smart House Login';
+      loginSuccess.style.display = 'none';
+      clearAuthFields();
+    });
+
+    function initSmartHouse() {
+      const panel = document.getElementById('panel');
+      const showPanelBtn = document.getElementById('showPanelBtn');
+      const hudEnvChip = document.getElementById('hudEnvChip');
+      const hudSecChip = document.getElementById('hudSecChip');
+
+      document.getElementById('hidePanelBtn').addEventListener('click', () => {
+        panel.classList.add('hidden-panel');
+        showPanelBtn.style.display = 'block';
+      });
+
+      showPanelBtn.addEventListener('click', () => {
+        panel.classList.remove('hidden-panel');
+        showPanelBtn.style.display = 'none';
+      });
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x090f1d);
+
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 3000);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      appUI.prepend(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+
+      const ambient = new THREE.AmbientLight(0xffffff, 1.25);
+      scene.add(ambient);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+      dirLight.position.set(80, 120, 90);
+      scene.add(dirLight);
+
+      const pumpLight = new THREE.PointLight(0x38bdf8, 0, 45);
+      scene.add(pumpLight);
+
+      const radarCanvas = document.getElementById('radarCanvas');
+      const rCtx = radarCanvas.getContext('2d');
+      const rCx = radarCanvas.width / 2;
+      const rCy = radarCanvas.height / 2;
+      const rMax = rCx - 8;
+      let sweepAngle = 0;
+
+      const parts = {};
+      let center = new THREE.Vector3(0, 20, 0);
+      let radius = 65;
+      let desiredCamPos = null;
+      let desiredTarget = null;
+
+      const DOOR_DIR = 1;
+      const GARAGE_DIR = 1;
+
+      const state = {
+        doorOpen: false,
+        garageOpen: false,
+        tankLevel: 75,
+        pumpOn: false,
+        radarSweep: true,
+        radarAlert: false,
+        nightMode: false,
+        fireEmergency: false,
+        radarAngle: 0,
+        radarDir: 1
+      };
+
+      function syncHudChips() {
+        hudEnvChip.textContent = state.nightMode ? 'NIGHT MODE' : 'DAY MODE';
+        if (state.fireEmergency) {
+          hudSecChip.textContent = 'FIRE ALERT';
+          hudSecChip.style.color = '#fca5a5';
+        } else if (state.radarAlert) {
+          hudSecChip.textContent = 'INTRUDER ALERT';
+          hudSecChip.style.color = '#fdba74';
+        } else {
+          hudSecChip.textContent = 'PERIMETER OK';
+          hudSecChip.style.color = '#86efac';
+        }
+      }
+
+      const camButtons = [
+        'camOverview',
+        'camFront',
+        'camGarage',
+        'camGarden',
+        'camTop'
+      ].map((id) => document.getElementById(id));
+
+      function setActiveCamButton(activeId) {
+        camButtons.forEach((btn) => {
+          btn.classList.toggle('active-cam', btn.id === activeId);
+        });
+      }
+
+      function drawRadarScope() {
+        rCtx.clearRect(0, 0, radarCanvas.width, radarCanvas.height);
+
+        const brightColor = state.radarAlert ? '#fca5a5' : '#86efac';
+        const glowRgb = state.radarAlert ? '239, 68, 68' : '34, 197, 94';
+
+        rCtx.strokeStyle = `rgba(${glowRgb}, 0.28)`;
+        rCtx.lineWidth = 1;
+        [0.33, 0.66, 1].forEach((ratio) => {
+          rCtx.beginPath();
+          rCtx.arc(rCx, rCy, rMax * ratio, 0, Math.PI * 2);
+          rCtx.stroke();
+        });
+
+        rCtx.beginPath();
+        rCtx.moveTo(rCx - rMax, rCy);
+        rCtx.lineTo(rCx + rMax, rCy);
+        rCtx.moveTo(rCx, rCy - rMax);
+        rCtx.lineTo(rCx, rCy + rMax);
+        rCtx.stroke();
+
+        const trailWidth = 0.65;
+        const grad = rCtx.createConicGradient(sweepAngle, rCx, rCy);
+        grad.addColorStop(0, `rgba(${glowRgb}, 0.45)`);
+        grad.addColorStop(trailWidth / (Math.PI * 2), `rgba(${glowRgb}, 0.12)`);
+        grad.addColorStop(trailWidth / (Math.PI * 2) + 0.01, `rgba(${glowRgb}, 0)`);
+        grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
+
+        rCtx.fillStyle = grad;
+        rCtx.beginPath();
+        rCtx.moveTo(rCx, rCy);
+        rCtx.arc(rCx, rCy, rMax, sweepAngle - trailWidth, sweepAngle);
+        rCtx.closePath();
+        rCtx.fill();
+
+        rCtx.strokeStyle = brightColor;
+        rCtx.lineWidth = 2;
+        rCtx.beginPath();
+        rCtx.moveTo(rCx, rCy);
+        rCtx.lineTo(rCx + Math.cos(sweepAngle) * rMax, rCy + Math.sin(sweepAngle) * rMax);
+        rCtx.stroke();
+
+        if (state.radarAlert) {
+          const tAngle = -0.65;
+          const tDist = rMax * 0.58;
+          const tx = rCx + Math.cos(tAngle) * tDist;
+          const ty = rCy + Math.sin(tAngle) * tDist;
+
+          rCtx.fillStyle = '#ef4444';
+          rCtx.beginPath();
+          rCtx.arc(tx, ty, 5, 0, Math.PI * 2);
+          rCtx.fill();
+
+          rCtx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+          rCtx.lineWidth = 1.5;
+          rCtx.beginPath();
+          rCtx.arc(tx, ty, 10, 0, Math.PI * 2);
+          rCtx.stroke();
+        }
+
+        const deg = Math.round((state.radarAngle * 180) / Math.PI);
+        document.getElementById('radarDegText').textContent = `${deg}°`;
+
+        const statusEl = document.getElementById('radarScopeStatus');
+        const targetEl = document.getElementById('radarTargetText');
+        if (state.radarAlert) {
+          statusEl.textContent = 'ALERT';
+          statusEl.style.color = '#f87171';
+          targetEl.textContent = 'INTRUDER DETECTED';
+          targetEl.style.color = '#f87171';
+        } else {
+          statusEl.textContent = state.radarSweep ? 'ACTIVE' : 'PAUSED';
+          statusEl.style.color = '#4ade80';
+          targetEl.textContent = 'NO TARGET';
+          targetEl.style.color = '#86efac';
+        }
+      }
+
+      function goToView(camPos, targetPos) {
+        desiredCamPos = new THREE.Vector3(...camPos);
+        desiredTarget = new THREE.Vector3(...targetPos);
+      }
+
+      controls.addEventListener('start', () => {
+        desiredCamPos = null;
+        desiredTarget = null;
+      });
+
+      function findPart(possibleNames) {
+        for (const name of possibleNames) {
+          if (parts[name]) return parts[name];
+        }
+        const keys = Object.keys(parts);
+        for (const p of possibleNames) {
+          const foundKey = keys.find((k) => k.toLowerCase().includes(p.toLowerCase()));
+          if (foundKey) return parts[foundKey];
+        }
+        return null;
+      }
+
+      function setEmissiveByCandidates(possibleNames, colorHex, intensity) {
+        const obj = findPart(possibleNames);
+        if (!obj) return;
+        obj.traverse((child) => {
+          if (child.isMesh && child.material) {
+            child.material = child.material.clone();
+            child.material.emissive = new THREE.Color(colorHex);
+            child.material.emissiveIntensity = intensity;
+          }
+        });
+      }
+
+      function setEmissive(objName, colorHex, intensity) {
+        setEmissiveByCandidates([objName], colorHex, intensity);
+      }
+
+      function updatePumpVisuals() {
+        const pumpBadge = document.getElementById('pumpBadge');
+        const pumpObj = findPart(['garden_pump', 'water_pump', 'irrigation_pump', 'pump']);
+
+        if (state.pumpOn) {
+          pumpBadge.textContent = 'PUMP ON';
+          pumpBadge.className = 'badge ok';
+          setEmissiveByCandidates(['garden_pump', 'water_pump', 'irrigation_pump', 'pump'], 0x38bdf8, 3.5);
+          pumpLight.intensity = 6;
+          if (pumpObj) {
+            const pBox = new THREE.Box3().setFromObject(pumpObj);
+            const pCenter = pBox.getCenter(new THREE.Vector3());
+            pumpLight.position.set(pCenter.x, pCenter.y + 5, pCenter.z);
+          } else {
+            pumpLight.position.set(center.x + radius * 0.5, center.y + 8, center.z);
+          }
+        } else {
+          pumpBadge.textContent = 'PUMP OFF';
+          pumpBadge.className = 'badge';
+          setEmissiveByCandidates(['garden_pump', 'water_pump', 'irrigation_pump', 'pump'], 0x000000, 0);
+          pumpLight.intensity = 0;
+        }
+      }
+
+      const loader = new GLTFLoader();
+      loader.load('./smart_house.glb', (gltf) => {
+        const model = gltf.scene;
+        scene.add(model);
+
+        const box = new THREE.Box3().setFromObject(model);
+        center = box.getCenter(new THREE.Vector3());
+        const sphere = box.getBoundingSphere(new THREE.Sphere());
+        radius = sphere.radius || 65;
+
+        const shiftX = radius * 0.18;
+        controls.target.set(center.x + shiftX, center.y, center.z);
+        camera.position.set(center.x + shiftX + radius * 0.9, center.y + radius * 0.85, center.z + radius * 1.45);
+        camera.near = Math.max(0.05, radius / 400);
+        camera.far = Math.max(3000, radius * 60);
+        camera.updateProjectionMatrix();
+        controls.update();
+
+        model.traverse((obj) => {
+          if (obj.name) parts[obj.name] = obj;
+        });
+      });
+
+      document.getElementById('camOverview').onclick = () => {
+        setActiveCamButton('camOverview');
+        const shiftX = radius * 0.18;
+        goToView(
+          [center.x + shiftX + radius * 0.9, center.y + radius * 0.85, center.z + radius * 1.45],
+          [center.x + shiftX, center.y, center.z]
+        );
+      };
+
+      document.getElementById('camFront').onclick = () => {
+        setActiveCamButton('camFront');
+        const shiftX = radius * 0.14;
+        goToView(
+          [center.x + shiftX, center.y + radius * 0.25, center.z + radius * 1.55],
+          [center.x + shiftX, center.y - radius * 0.15, center.z + radius * 0.45]
+        );
+      };
+
+      document.getElementById('camGarage').onclick = () => {
+        setActiveCamButton('camGarage');
+        goToView(
+          [center.x - radius * 0.55, center.y + radius * 0.15, center.z + radius * 1.15],
+          [center.x - radius * 0.45, center.y - radius * 0.1, center.z + radius * 0.35]
+        );
+      };
+
+      document.getElementById('camGarden').onclick = () => {
+        setActiveCamButton('camGarden');
+        goToView(
+          [center.x + radius * 0.75, center.y + radius * 0.2, center.z + radius * 1.15],
+          [center.x + radius * 0.55, center.y, center.z + radius * 0.25]
+        );
+      };
+
+      document.getElementById('camTop').onclick = () => {
+        setActiveCamButton('camTop');
+        const shiftX = radius * 0.18;
+        goToView(
+          [center.x + shiftX, center.y + 0.01, center.z + radius * 2.1],
+          [center.x + shiftX, center.y, center.z]
+        );
+      };
+
+      document.getElementById('camReset').onclick = () => {
+        document.getElementById('camOverview').click();
+      };
+
+      document.getElementById('btnDoor').onclick = () => {
+        state.doorOpen = !state.doorOpen;
+        const badge = document.getElementById('doorBadge');
+        badge.textContent = state.doorOpen ? 'OPEN' : 'CLOSED';
+        badge.className = state.doorOpen ? 'badge ok' : 'badge';
+        setEmissive('front_door_led', 0x38bdf8, state.doorOpen ? 2.5 : 0);
+      };
+
+      document.getElementById('btnGarage').onclick = () => {
+        state.garageOpen = !state.garageOpen;
+        const badge = document.getElementById('garageBadge');
+        badge.textContent = state.garageOpen ? 'OPEN' : 'DOWN';
+        badge.className = state.garageOpen ? 'badge ok' : 'badge';
+        setEmissive('garage_led', 0x22c55e, state.garageOpen ? 2.5 : 0);
+      };
+
+      const tankSlider = document.getElementById('tankSlider');
+      const tankBadge = document.getElementById('tankBadge');
+      tankSlider.oninput = () => {
+        state.tankLevel = Number(tankSlider.value);
+        if (state.tankLevel <= 20) {
+          tankBadge.textContent = `LOW ${state.tankLevel}%!`;
+          tankBadge.className = 'badge warn';
+          state.pumpOn = false;
+          setEmissive('tank_level_sensor', 0xef4444, 2.5);
+          updatePumpVisuals();
+        } else {
+          tankBadge.textContent = `${state.tankLevel}%`;
+          tankBadge.className = 'badge ok';
+          setEmissive('tank_level_sensor', 0x000000, 0);
+        }
+      };
+
+      document.getElementById('btnPump').onclick = () => {
+        if (state.tankLevel <= 20) {
+          alert('Water tank is at or below 20%! Refill tank first.');
+          return;
+        }
+        state.pumpOn = !state.pumpOn;
+        updatePumpVisuals();
+      };
+
+      document.getElementById('btnRadarSweep').onclick = () => {
+        state.radarSweep = !state.radarSweep;
+      };
+      document.getElementById('btnPerimeterAlert').onclick = () => {
+        state.radarAlert = !state.radarAlert;
+        const badge = document.getElementById('radarBadge');
+        badge.textContent = state.radarAlert ? 'INTRUDER!' : 'SCANNING';
+        badge.className = state.radarAlert ? 'badge warn' : 'badge';
+        setEmissive('radar_us_1', 0xf97316, state.radarAlert ? 2.5 : 0);
+        setEmissive('radar_us_2', 0xf97316, state.radarAlert ? 2.5 : 0);
+        syncHudChips();
+      };
+
+      document.getElementById('btnNight').onclick = () => {
+        state.nightMode = !state.nightMode;
+        const badge = document.getElementById('nightBadge');
+        badge.textContent = state.nightMode ? 'NIGHT ON' : 'DAY';
+        badge.className = state.nightMode ? 'badge ok' : 'badge';
+
+        ambient.intensity = state.nightMode ? 0.4 : 1.25;
+        dirLight.intensity = state.nightMode ? 0.5 : 2.0;
+        scene.background.setHex(state.nightMode ? 0x03060f : 0x090f1d);
+
+        ['night_light_1', 'night_light_2', 'night_light_3', 'night_light_4'].forEach((id) => {
+          setEmissive(id, 0xfde047, state.nightMode ? 3.0 : 0);
+        });
+        syncHudChips();
+      };
+
+      document.getElementById('btnFire').onclick = () => {
+        state.fireEmergency = !state.fireEmergency;
+        const badge = document.getElementById('fireBadge');
+        const banner = document.getElementById('emergencyBanner');
+
+        badge.textContent = state.fireEmergency ? 'EMERGENCY!' : 'NORMAL';
+        badge.className = state.fireEmergency ? 'badge warn' : 'badge ok';
+        banner.style.display = state.fireEmergency ? 'block' : 'none';
+
+        setEmissive('fire_sensor_1', 0xef4444, state.fireEmergency ? 3.5 : 0);
+        setEmissive('fire_sensor_2', 0xef4444, state.fireEmergency ? 3.5 : 0);
+
+        if (state.fireEmergency && !state.doorOpen) {
+          document.getElementById('btnDoor').click();
+        }
+        syncHudChips();
+      };
+
+      syncHudChips();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        if (desiredCamPos && desiredTarget) {
+          camera.position.lerp(desiredCamPos, 0.1);
+          controls.target.lerp(desiredTarget, 0.1);
+          if (camera.position.distanceTo(desiredCamPos) < 0.25 && controls.target.distanceTo(desiredTarget) < 0.25) {
+            camera.position.copy(desiredCamPos);
+            controls.target.copy(desiredTarget);
+            desiredCamPos = null;
+            desiredTarget = null;
+          }
+        }
+
+        if (parts['front_door']) {
+          const targetDoorRot = state.doorOpen ? DOOR_DIR * (Math.PI / 2) : 0;
+          parts['front_door'].rotation.y += (targetDoorRot - parts['front_door'].rotation.y) * 0.12;
+        }
+
+        if (parts['garage_boom_arm']) {
+          parts['garage_boom_arm'].rotation.x = 0;
+          const targetArmRot = state.garageOpen ? GARAGE_DIR * (Math.PI / 2) : 0;
+          parts['garage_boom_arm'].rotation.z += (targetArmRot - parts['garage_boom_arm'].rotation.z) * 0.12;
+        }
+
+        if (state.radarSweep) {
+          state.radarAngle += 0.02 * state.radarDir;
+          if (state.radarAngle > 1.2 || state.radarAngle < -1.2) state.radarDir *= -1;
+          sweepAngle += 0.035;
+
+          if (parts['radar_servo_1']) parts['radar_servo_1'].rotation.y = state.radarAngle;
+          if (parts['radar_us_1']) parts['radar_us_1'].rotation.y = state.radarAngle;
+          if (parts['radar_servo_2']) parts['radar_servo_2'].rotation.y = -state.radarAngle;
+          if (parts['radar_us_2']) parts['radar_us_2'].rotation.y = -state.radarAngle;
+        }
+
+        drawRadarScope();
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
