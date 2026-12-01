@@ -1790,19 +1790,23 @@
       }
 
       function applyAllLedsState() {
-        indoorLedLight.intensity = state.leds.indoor ? 16 : 0;
-        indoorLedNode.mat.emissiveIntensity = state.leds.indoor ? 2.8 : 0;
-        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0xfbbf24, state.leds.indoor ? 2.8 : 0);
+        const indoorActive = state.leds.indoor || state.nightMode;
+        const backActive = state.leds.back || state.nightMode;
+        const nightActive = state.leds.night || state.nightMode;
 
-        backLedLight.intensity = state.leds.back ? 8 : 0;
-        backLedNode.mat.emissiveIntensity = state.leds.back ? 2.5 : 0;
-        setEmissiveByCandidates(['back_led', 'rear_led', 'house_back_led', 'back_light'], 0x38bdf8, state.leds.back ? 2.5 : 0);
+        indoorLedLight.intensity = indoorActive ? 16 : 0;
+        indoorLedNode.mat.emissiveIntensity = indoorActive ? 2.8 : 0;
+        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0xfbbf24, indoorActive ? 2.8 : 0);
+
+        backLedLight.intensity = backActive ? 10 : 0;
+        backLedNode.mat.emissiveIntensity = backActive ? 2.5 : 0;
+        setEmissiveByCandidates(['back_led', 'rear_led', 'house_back_led', 'back_light'], 0x38bdf8, backActive ? 2.5 : 0);
 
         setEmissive('front_door_led', 0x38bdf8, state.leds.door ? 2.5 : 0);
         setEmissive('garage_led', 0x22c55e, state.leds.garage ? 2.5 : 0);
 
         ['night_light_1', 'night_light_2', 'night_light_3', 'night_light_4'].forEach((id) => {
-          setEmissive(id, 0xfde047, state.leds.night ? 3.0 : 0);
+          setEmissive(id, 0xfde047, nightActive ? 3.0 : 0);
         });
 
         syncLedsZoneUI();
@@ -2209,6 +2213,8 @@
       document.getElementById('btnNight').onclick = () => {
         state.nightMode = !state.nightMode;
         state.leds.night = state.nightMode;
+        state.leds.indoor = state.nightMode;
+        state.leds.back = state.nightMode;
         soundEngine.playClick(state.nightMode);
         const badge = document.getElementById('nightBadge');
         badge.textContent = state.nightMode ? 'NIGHT ON' : 'DAY';
@@ -2218,10 +2224,7 @@
         dirLight.intensity = state.nightMode ? 0.5 : 2.0;
         scene.background.setHex(state.nightMode ? 0x03060f : 0x090f1d);
 
-        ['night_light_1', 'night_light_2', 'night_light_3', 'night_light_4'].forEach((id) => {
-          setEmissive(id, 0xfde047, state.nightMode ? 3.0 : 0);
-        });
-        syncLedsZoneUI();
+        applyAllLedsState();
         syncHudChips();
       };
 
