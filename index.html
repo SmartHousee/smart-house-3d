@@ -633,15 +633,29 @@
       #loginScreen {
         align-items: flex-start;
         justify-content: center;
-        padding: 14px 14px;
+        padding: 12px 14px;
       }
 
       .login-box {
-        padding: 16px 15px;
+        padding: 14px 14px;
         border-radius: 18px;
         margin-left: 0;
-        max-width: 360px;
-        background: rgba(9, 16, 31, 0.56);
+        max-width: 356px;
+        background: rgba(9, 16, 31, 0.62);
+      }
+
+      .smart-hero-strip {
+        margin-bottom: 10px;
+        padding: 7px 10px;
+      }
+
+      .field {
+        margin-bottom: 8px;
+      }
+
+      .field input {
+        padding: 8px 11px;
+        font-size: 13px;
       }
 
       #mobileTopBar {
@@ -1167,10 +1181,10 @@
       if (!bgCamera || !bgLogoGroup) return;
       const isMobile = width <= 768;
       if (isMobile) {
-        bgCamera.position.set(0, 2.3, 11.4);
-        bgCamera.lookAt(0, 0.25, 0);
-        bgLogoGroup.position.set(0, 0.45, 0);
-        bgLogoGroup.scale.setScalar(0.92);
+        bgCamera.position.set(0, 1.9, 11.2);
+        bgCamera.lookAt(0, -0.55, 0);
+        bgLogoGroup.position.set(0, -1.35, 0);
+        bgLogoGroup.scale.setScalar(0.68);
       } else {
         bgCamera.position.set(0, 2.1, 10.2);
         bgCamera.lookAt(-0.9, 0.1, 0);
@@ -1366,10 +1380,10 @@
         }
         requestAnimationFrame(animateBg);
         const t = clock.getElapsedTime();
-        const baseY = window.innerWidth <= 768 ? 0.45 : 0.05;
+        const baseY = window.innerWidth <= 768 ? -1.35 : 0.05;
 
         bgLogoGroup.rotation.y = t * 0.65;
-        bgLogoGroup.position.y = baseY + Math.sin(t * 1.5) * 0.08;
+        bgLogoGroup.position.y = baseY + Math.sin(t * 1.5) * 0.06;
         smartCore.rotation.y = -t * 1.6;
         bgOrbitRingOuter.rotation.z = -t * 0.42;
         bgOrbitRingInner.rotation.z = t * 0.58;
@@ -1652,46 +1666,37 @@
       const pumpLight = new THREE.PointLight(0x38bdf8, 0, 45);
       scene.add(pumpLight);
 
-      /* مجسمات وإضاءة ليد جوه البيت + ليد في ضهر البيت */
-      const indoorLedLight = new THREE.PointLight(0xfbbf24, 0, 80);
+      /* وحدات ليد صغيرة بنفس طابع ليدات الباب والجراج وحساسات الموديل: داخل البيت + ضهر البيت */
+      const indoorLedLight = new THREE.PointLight(0x38bdf8, 0, 55);
       scene.add(indoorLedLight);
 
-      const backLedLight = new THREE.PointLight(0x38bdf8, 0, 80);
+      const backLedLight = new THREE.PointLight(0x38bdf8, 0, 55);
       scene.add(backLedLight);
 
-      const indoorLedGroup = new THREE.Group();
-      const indoorHousing = new THREE.Mesh(
-        new THREE.BoxGeometry(6.5, 1.1, 2.2),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.6 })
-      );
-      const indoorBarMat = new THREE.MeshStandardMaterial({
-        color: 0xfef08a,
-        emissive: 0xf59e0b,
-        emissiveIntensity: 3.8,
-        roughness: 0.2
-      });
-      const indoorBar = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.55, 1.6), indoorBarMat);
-      indoorBar.position.y = -0.35;
-      indoorLedGroup.add(indoorHousing, indoorBar);
-      indoorLedGroup.visible = false;
-      scene.add(indoorLedGroup);
+      function createCompactLedNode(colorHex) {
+        const grp = new THREE.Group();
+        const base = new THREE.Mesh(
+          new THREE.BoxGeometry(1.15, 0.55, 1.15),
+          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.5 })
+        );
+        base.position.y = -0.25;
+        const ledCapMat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          emissive: colorHex,
+          emissiveIntensity: 0,
+          roughness: 0.25
+        });
+        const ledCap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.55, 0.85), ledCapMat);
+        ledCap.position.y = 0.25;
+        grp.add(base, ledCap);
+        return { group: grp, mat: ledCapMat };
+      }
 
-      const backLedGroup = new THREE.Group();
-      const backHousing = new THREE.Mesh(
-        new THREE.BoxGeometry(7.2, 1.3, 1.1),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.65 })
-      );
-      const backBarMat = new THREE.MeshStandardMaterial({
-        color: 0xbae6fd,
-        emissive: 0x38bdf8,
-        emissiveIntensity: 4.0,
-        roughness: 0.18
-      });
-      const backBar = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.65, 0.55), backBarMat);
-      backBar.position.z = -0.36;
-      backLedGroup.add(backHousing, backBar);
-      backLedGroup.visible = false;
-      scene.add(backLedGroup);
+      const indoorLedNode = createCompactLedNode(0x38bdf8);
+      scene.add(indoorLedNode.group);
+
+      const backLedNode = createCompactLedNode(0x38bdf8);
+      scene.add(backLedNode.group);
 
       const radarCanvas = document.getElementById('radarCanvas');
       const rCtx = radarCanvas.getContext('2d');
@@ -1732,15 +1737,15 @@
       function positionZoneLightsFromModel(box) {
         const c = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
-        const scaleUnit = Math.max(Math.min(size.x, size.z) * 0.14, 1.1);
+        const nodeScale = Math.max(Math.min(size.x, size.z) * 0.045, 1.0);
 
-        indoorLedLight.position.set(c.x, c.y + size.y * 0.16, c.z);
-        indoorLedGroup.position.copy(indoorLedLight.position);
-        indoorLedGroup.scale.setScalar(scaleUnit);
+        indoorLedNode.group.position.set(c.x, box.max.y + 0.6 * nodeScale, c.z);
+        indoorLedNode.group.scale.setScalar(nodeScale);
+        indoorLedLight.position.set(c.x, c.y + size.y * 0.15, c.z);
 
-        backLedLight.position.set(c.x, c.y + size.y * 0.18, c.z - size.z * 0.54);
-        backLedGroup.position.copy(backLedLight.position);
-        backLedGroup.scale.setScalar(scaleUnit);
+        backLedNode.group.position.set(c.x, c.y + size.y * 0.15, box.min.z - 0.6 * nodeScale);
+        backLedNode.group.scale.setScalar(nodeScale);
+        backLedLight.position.copy(backLedNode.group.position);
       }
 
       function syncLedsZoneUI() {
@@ -1782,13 +1787,13 @@
       }
 
       function applyAllLedsState() {
-        indoorLedLight.intensity = state.leds.indoor ? 11 : 0;
-        indoorLedGroup.visible = state.leds.indoor;
-        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0xfbbf24, state.leds.indoor ? 3.2 : 0);
+        indoorLedLight.intensity = state.leds.indoor ? 8 : 0;
+        indoorLedNode.mat.emissiveIntensity = state.leds.indoor ? 2.5 : 0;
+        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0x38bdf8, state.leds.indoor ? 2.5 : 0);
 
-        backLedLight.intensity = state.leds.back ? 11 : 0;
-        backLedGroup.visible = state.leds.back;
-        setEmissiveByCandidates(['back_led', 'rear_led', 'house_back_led', 'back_light'], 0x38bdf8, state.leds.back ? 3.2 : 0);
+        backLedLight.intensity = state.leds.back ? 8 : 0;
+        backLedNode.mat.emissiveIntensity = state.leds.back ? 2.5 : 0;
+        setEmissiveByCandidates(['back_led', 'rear_led', 'house_back_led', 'back_light'], 0x38bdf8, state.leds.back ? 2.5 : 0);
 
         setEmissive('front_door_led', 0x38bdf8, state.leds.door ? 2.5 : 0);
         setEmissive('garage_led', 0x22c55e, state.leds.garage ? 2.5 : 0);
@@ -2256,17 +2261,8 @@
         window.visualViewport.addEventListener('resize', handleViewportResize);
       }
 
-      const simClock = new THREE.Clock();
       function animate() {
         requestAnimationFrame(animate);
-        const elapsed = simClock.getElapsedTime();
-
-        if (state.leds.indoor) {
-          indoorBarMat.emissiveIntensity = 3.2 + Math.sin(elapsed * 4) * 0.6;
-        }
-        if (state.leds.back) {
-          backBarMat.emissiveIntensity = 3.4 + Math.cos(elapsed * 4) * 0.6;
-        }
 
         if (desiredCamPos && desiredTarget) {
           camera.position.lerp(desiredCamPos, 0.1);
