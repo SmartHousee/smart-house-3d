@@ -1666,11 +1666,11 @@
       const pumpLight = new THREE.PointLight(0x38bdf8, 0, 45);
       scene.add(pumpLight);
 
-      /* وحدات ليد صغيرة بنفس طابع ليدات الباب والجراج وحساسات الموديل: داخل البيت + ضهر البيت */
-      const indoorLedLight = new THREE.PointLight(0x38bdf8, 0, 55);
+      /* وحدات ليد صغيرة بنفس طابع ليدات الباب والجراج وحساسات الموديل: جوه البيت + ضهر البيت */
+      const indoorLedLight = new THREE.PointLight(0xfbbf24, 0, 80);
       scene.add(indoorLedLight);
 
-      const backLedLight = new THREE.PointLight(0x38bdf8, 0, 55);
+      const backLedLight = new THREE.PointLight(0x38bdf8, 0, 65);
       scene.add(backLedLight);
 
       function createCompactLedNode(colorHex) {
@@ -1692,7 +1692,7 @@
         return { group: grp, mat: ledCapMat };
       }
 
-      const indoorLedNode = createCompactLedNode(0x38bdf8);
+      const indoorLedNode = createCompactLedNode(0xfbbf24);
       scene.add(indoorLedNode.group);
 
       const backLedNode = createCompactLedNode(0x38bdf8);
@@ -1739,10 +1739,13 @@
         const size = box.getSize(new THREE.Vector3());
         const nodeScale = Math.max(Math.min(size.x, size.z) * 0.045, 1.0);
 
-        indoorLedNode.group.position.set(c.x, box.max.y + 0.6 * nodeScale, c.z);
+        /* جوه البيت فعلاً داخل الكتلة في مستوى الغرف */
+        indoorLedNode.group.position.set(c.x, c.y - size.y * 0.12, c.z);
         indoorLedNode.group.scale.setScalar(nodeScale);
-        indoorLedLight.position.set(c.x, c.y + size.y * 0.15, c.z);
+        indoorLedLight.position.set(c.x, c.y - size.y * 0.08, c.z);
+        indoorLedLight.distance = Math.max(size.x, size.z) * 1.4;
 
+        /* ضهر البيت في الخلف */
         backLedNode.group.position.set(c.x, c.y + size.y * 0.15, box.min.z - 0.6 * nodeScale);
         backLedNode.group.scale.setScalar(nodeScale);
         backLedLight.position.copy(backLedNode.group.position);
@@ -1787,9 +1790,9 @@
       }
 
       function applyAllLedsState() {
-        indoorLedLight.intensity = state.leds.indoor ? 8 : 0;
-        indoorLedNode.mat.emissiveIntensity = state.leds.indoor ? 2.5 : 0;
-        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0x38bdf8, state.leds.indoor ? 2.5 : 0);
+        indoorLedLight.intensity = state.leds.indoor ? 16 : 0;
+        indoorLedNode.mat.emissiveIntensity = state.leds.indoor ? 2.8 : 0;
+        setEmissiveByCandidates(['indoor_led', 'house_indoor_led', 'interior_led', 'room_led'], 0xfbbf24, state.leds.indoor ? 2.8 : 0);
 
         backLedLight.intensity = state.leds.back ? 8 : 0;
         backLedNode.mat.emissiveIntensity = state.leds.back ? 2.5 : 0;
