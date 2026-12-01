@@ -6,19 +6,19 @@
   <title>Smart House 3D Digital Twin</title>
   <style>
     :root {
-      --bg-dark: #050811;
-      --surface: rgba(11, 18, 34, 0.84);
-      --surface-card: rgba(23, 35, 58, 0.72);
-      --border: rgba(125, 211, 252, 0.18);
+      --bg-dark: #060814;
+      --surface: rgba(13, 17, 36, 0.85);
+      --surface-card: rgba(24, 31, 61, 0.72);
+      --border: rgba(167, 139, 250, 0.22);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22d3ee;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --danger-hover: #b91c1c;
-      --ok: #16a34a;
+      --accent-2: #c084fc;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #e11d48;
+      --danger-hover: #be123c;
+      --ok: #10b981;
     }
 
     * { box-sizing: border-box; }
@@ -34,7 +34,7 @@
       touch-action: none;
     }
 
-    /* صفحة تسجيل الدخول واسترجاع الباسورد مع خلفية بيت ذكي 3D */
+    /* صفحة تسجيل الدخول واسترجاع الباسورد بألوان حديثة وخلفية بيت ذكي 3D */
     #loginScreen {
       position: fixed;
       inset: 0;
@@ -45,9 +45,10 @@
       padding: 18px;
       touch-action: auto;
       background:
-        radial-gradient(circle at 20% 18%, rgba(37, 99, 235, 0.24), transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(34, 211, 238, 0.16), transparent 48%),
-        linear-gradient(155deg, #070d1b 0%, #040711 100%);
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.28), transparent 46%),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.14), transparent 52%),
+        linear-gradient(155deg, #090c1f 0%, #050712 100%);
     }
 
     #authBgCanvas {
@@ -65,29 +66,32 @@
       z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(5, 8, 17, 0.42) 0%, rgba(5, 8, 17, 0.22) 50%, rgba(5, 8, 17, 0.52) 100%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.35) 0%, rgba(5, 8, 17, 0.18) 50%, rgba(5, 8, 17, 0.62) 100%);
+        linear-gradient(90deg, rgba(6, 8, 20, 0.45) 0%, rgba(6, 8, 20, 0.18) 50%, rgba(6, 8, 20, 0.5) 100%),
+        linear-gradient(180deg, rgba(6, 8, 20, 0.35) 0%, rgba(6, 8, 20, 0.14) 55%, rgba(6, 8, 20, 0.65) 100%);
     }
 
     .login-box {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 392px;
-      background: rgba(11, 18, 34, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(125, 211, 252, 0.25);
-      border-radius: 24px;
+      max-width: 396px;
+      background: rgba(14, 19, 41, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 26px;
       padding: 26px 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 36px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(139, 92, 246, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .login-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .brand-left {
@@ -100,8 +104,8 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
+      background: linear-gradient(135deg, #38bdf8, #c084fc);
+      box-shadow: 0 0 15px rgba(192, 132, 252, 0.85);
       flex-shrink: 0;
     }
 
@@ -109,18 +113,20 @@
       margin: 0;
       font-size: 19px;
       font-weight: 700;
-      color: var(--text-main);
+      background: linear-gradient(90deg, #f8fafc, #c4b5fd, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .sys-pill {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent);
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      color: #e9d5ff;
     }
 
     .smart-hero-strip {
@@ -131,8 +137,8 @@
       padding: 10px 12px;
       margin-bottom: 18px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.55));
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(167, 139, 250, 0.25);
     }
 
     .hero-meta {
@@ -143,23 +149,23 @@
 
     .hero-meta strong {
       font-size: 12.5px;
-      color: #e2e8f0;
+      color: #f1f5f9;
       letter-spacing: 0.2px;
     }
 
     .hero-meta span {
       font-size: 11px;
-      color: #94a3b8;
+      color: #cbd5e1;
     }
 
     .hero-status {
       font-size: 10px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(22, 163, 74, 0.18);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      color: #86efac;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
       white-space: nowrap;
     }
 
@@ -170,7 +176,7 @@
     .field label {
       display: block;
       font-size: 12px;
-      color: #cbd5e1;
+      color: #ddd6fe;
       margin-bottom: 6px;
       font-weight: 600;
     }
@@ -184,9 +190,9 @@
     .field input {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(6, 10, 18, 0.85);
+      border-radius: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      background: rgba(7, 10, 24, 0.85);
       color: #fff;
       font-size: 14px;
       outline: none;
@@ -198,8 +204,8 @@
     }
 
     .field input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.2);
     }
 
     .toggle-pass {
@@ -210,13 +216,13 @@
       padding: 4px 8px !important;
       font-size: 11px !important;
       font-weight: 600 !important;
-      background: rgba(51, 65, 85, 0.75) !important;
-      color: #cbd5e1 !important;
+      background: rgba(88, 28, 135, 0.65) !important;
+      color: #f3e8ff !important;
       border-radius: 7px !important;
     }
 
     .toggle-pass:hover {
-      background: rgba(71, 85, 105, 0.95) !important;
+      background: rgba(107, 33, 168, 0.9) !important;
       color: #fff !important;
     }
 
@@ -230,7 +236,7 @@
     .link-btn {
       background: none !important;
       border: none !important;
-      color: var(--accent) !important;
+      color: #7dd3fc !important;
       font-size: 12px !important;
       font-weight: 600 !important;
       padding: 0 !important;
@@ -242,7 +248,7 @@
 
     .link-btn:hover {
       text-decoration: underline;
-      color: var(--accent-2) !important;
+      color: #e9d5ff !important;
     }
 
     .msg-box {
@@ -257,38 +263,38 @@
     }
 
     .msg-error {
-      background: rgba(220, 38, 38, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fda4af;
     }
 
     .msg-info {
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: #bae6fd;
     }
 
     .msg-success {
-      background: rgba(22, 163, 74, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #86efac;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
     }
 
     .primary-submit {
       width: 100%;
       padding: 11px;
       border: none;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
       color: #fff;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.38);
       transition: transform 0.15s, filter 0.2s;
     }
 
-    .primary-submit:hover { filter: brightness(1.08); }
+    .primary-submit:hover { filter: brightness(1.1); }
     .primary-submit:active { transform: scale(0.99); }
 
     #recoveryView { display: none; }
@@ -373,6 +379,10 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
+    #mobileTopBar {
+      display: none;
+    }
+
     #panel {
       position: fixed;
       top: 14px;
@@ -391,14 +401,9 @@
       border: 1px solid var(--border);
       font-size: 13px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     #panel.hidden-panel {
-      display: none;
-    }
-
-    .drawer-handle {
       display: none;
     }
 
@@ -442,6 +447,11 @@
     }
 
     .top-small-btn:hover { background: rgba(71, 85, 105, 0.95); }
+    .top-small-btn.muted {
+      background: rgba(225, 29, 72, 0.24);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+    }
 
     .card {
       background: var(--surface-card);
@@ -530,14 +540,14 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 25;
-      background: linear-gradient(135deg, #dc2626, #991b1b);
+      background: linear-gradient(135deg, #e11d48, #9f1239);
       color: #fff;
       padding: 12px 24px;
       border-radius: 12px;
       border: 1px solid rgba(254, 202, 202, 0.4);
       font-weight: 700;
       font-size: 14px;
-      box-shadow: 0 0 28px rgba(220, 38, 38, 0.75);
+      box-shadow: 0 0 28px rgba(225, 29, 72, 0.75);
       text-align: center;
     }
 
@@ -587,144 +597,152 @@
       gap: 8px;
     }
 
-    /* واجهة الموبايل: درج جانبي صغير على اليمين + رادار مصغر + شاشة 3D كاملة */
+    /* واجهة الموبايل: أدوات تحكم علوية مصغرة جنب بعضها + بيت 3D ظاهر بالكامل */
     @media (max-width: 768px) {
-      #hud { display: none; }
+      #hud, #showPanelBtn, #panel { display: none !important; }
 
       .login-box {
         padding: 22px 18px;
-        border-radius: 20px;
+        border-radius: 22px;
+      }
+
+      #mobileTopBar {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        z-index: 16;
+        pointer-events: none;
+      }
+
+      .mobile-strip-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: auto;
+        padding-bottom: 2px;
+      }
+
+      .mobile-strip-row::-webkit-scrollbar { display: none; }
+
+      .m-chip-btn {
+        width: auto;
+        margin: 0;
+        padding: 5px 8px;
+        border-radius: 9px;
+        background: rgba(13, 17, 36, 0.88);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(167, 139, 250, 0.28);
+        color: #e2e8f0;
+        font-size: 9.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .m-chip-btn.active-tab {
+        background: rgba(99, 102, 241, 0.45);
+        border-color: #c084fc;
+        color: #fff;
+      }
+
+      .m-chip-btn.logout-chip {
+        background: rgba(51, 65, 85, 0.85);
+        color: #cbd5e1;
+      }
+
+      .m-chip-btn.muted {
+        background: rgba(225, 29, 72, 0.3);
+        border-color: rgba(251, 113, 133, 0.5);
+        color: #fda4af;
+      }
+
+      #mobilePopoverCard {
+        display: none;
+        pointer-events: auto;
+        background: rgba(13, 17, 36, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(167, 139, 250, 0.3);
+        border-radius: 13px;
+        padding: 8px 10px;
+        max-height: 30dvh;
+        overflow-y: auto;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      }
+
+      #mobilePopoverCard .card {
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      #mobilePopoverCard .card-title {
+        font-size: 10.5px;
+        margin-bottom: 5px;
+      }
+
+      #mobilePopoverCard .badge {
+        font-size: 8.5px;
+        padding: 2px 6px;
+      }
+
+      #mobilePopoverCard .cam-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+      }
+
+      #mobilePopoverCard button {
+        padding: 6px 6px;
+        font-size: 10px;
+        margin-top: 3px;
+        border-radius: 7px;
+      }
+
+      #mobilePopoverCard input[type="range"] {
+        margin: 3px 0;
       }
 
       #radarWidget {
-        top: 12px;
-        bottom: auto;
-        left: 12px;
-        padding: 6px 8px;
-        border-radius: 12px;
+        top: auto;
+        bottom: 10px;
+        left: 10px;
+        padding: 5px 7px;
+        border-radius: 11px;
       }
 
       #radarHeader {
-        font-size: 8.5px;
-        margin-bottom: 3px;
+        font-size: 8px;
+        margin-bottom: 2px;
         gap: 4px;
       }
 
       #radarCanvas {
-        width: 72px;
-        height: 72px;
+        width: 64px;
+        height: 64px;
       }
 
       #radarFooter {
-        margin-top: 3px;
-        font-size: 8px;
-        gap: 4px;
-      }
-
-      #showPanelBtn {
-        top: 12px;
-        right: 12px;
-        padding: 8px 12px;
-        font-size: 11.5px;
-        border-radius: 11px;
-      }
-
-      #panel {
-        top: 12px;
-        bottom: 12px;
-        right: 10px;
-        left: auto;
-        width: 228px;
-        max-height: calc(100dvh - 24px);
-        padding: 9px 10px 12px 14px;
-        border-radius: 16px;
-        transform: translateX(0);
-      }
-
-      #panel.drawer-closed {
-        transform: translateX(calc(100% + 16px));
-        pointer-events: none;
-      }
-
-      .drawer-handle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: sticky;
-        top: 0;
-        z-index: 3;
-        width: 100%;
-        padding: 2px 0 6px;
-        margin-bottom: 4px;
-        cursor: grab;
-        touch-action: none;
-      }
-
-      .drawer-handle::before {
-        content: "";
-        width: 34px;
-        height: 4px;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.45);
-      }
-
-      .panel-top {
-        margin-bottom: 8px;
-        padding-bottom: 6px;
-        gap: 4px;
-      }
-
-      #panel h3 {
-        font-size: 11.5px;
-        line-height: 1.25;
-      }
-
-      .top-small-btn {
-        padding: 4px 6px;
-        font-size: 10px;
-        border-radius: 7px;
-      }
-
-      .card {
-        padding: 8px 9px;
-        margin-bottom: 7px;
-        border-radius: 11px;
-        font-size: 11px;
-      }
-
-      .card-title {
-        margin-bottom: 5px;
-        font-size: 11px;
-      }
-
-      .badge {
-        padding: 2px 6px;
-        font-size: 9px;
-      }
-
-      .cam-grid {
-        gap: 4px;
-      }
-
-      button {
-        padding: 6px 7px;
-        font-size: 10.5px;
-        border-radius: 8px;
-        margin-top: 4px;
-      }
-
-      input[type="range"] {
-        margin: 4px 0 2px;
+        margin-top: 2px;
+        font-size: 7.5px;
+        gap: 3px;
       }
 
       #emergencyBanner {
         top: auto;
-        bottom: 14px;
-        left: 12px;
-        right: 12px;
+        bottom: 10px;
+        left: 86px;
+        right: 10px;
         transform: none;
-        padding: 8px 12px;
-        font-size: 11px;
+        padding: 7px 10px;
+        font-size: 10px;
         border-radius: 10px;
       }
     }
@@ -822,6 +840,22 @@
       </div>
     </div>
 
+    <!-- شريط تحكم علوي مصغر للموبايل -->
+    <div id="mobileTopBar">
+      <div class="mobile-strip-row">
+        <button class="m-chip-btn" data-mcard="card-cam" type="button">Views</button>
+        <button class="m-chip-btn" data-mcard="card-door" type="button">Door</button>
+        <button class="m-chip-btn" data-mcard="card-garage" type="button">Garage</button>
+        <button class="m-chip-btn" data-mcard="card-tank" type="button">Tank</button>
+        <button class="m-chip-btn" data-mcard="card-radar" type="button">Radar</button>
+        <button class="m-chip-btn" data-mcard="card-night" type="button">Night</button>
+        <button class="m-chip-btn" data-mcard="card-fire" type="button">Fire</button>
+        <button class="m-chip-btn mobile-sound-btn" type="button">SFX</button>
+        <button id="mobileLogoutBtn" class="m-chip-btn logout-chip" type="button">Out</button>
+      </div>
+      <div id="mobilePopoverCard"></div>
+    </div>
+
     <button id="showPanelBtn" type="button">Controls</button>
 
     <div id="radarWidget">
@@ -837,16 +871,16 @@
     </div>
 
     <div id="panel">
-      <div id="drawerHandle" class="drawer-handle" title="Slide to close drawer"></div>
       <div class="panel-top">
-        <h3>Controls</h3>
+        <h3>Control & Simulation Panel</h3>
         <div class="panel-top-btns">
+          <button id="soundToggleBtn" class="top-small-btn" type="button">SFX ON</button>
           <button id="hidePanelBtn" class="top-small-btn" type="button">Hide</button>
           <button id="logoutBtn" class="top-small-btn" type="button">Logout</button>
         </div>
       </div>
 
-      <div class="card">
+      <div id="card-cam" class="card">
         <div class="card-title"><span>0. Camera Angles</span><span class="badge">VIEWS</span></div>
         <div class="cam-grid">
           <button id="camOverview" class="active-cam">Overview</button>
@@ -858,17 +892,17 @@
         </div>
       </div>
 
-      <div class="card">
+      <div id="card-door" class="card">
         <div class="card-title"><span>1. Front Door & LED</span><span id="doorBadge" class="badge">CLOSED</span></div>
         <button id="btnDoor">Toggle Door + Approach LED</button>
       </div>
 
-      <div class="card">
+      <div id="card-garage" class="card">
         <div class="card-title"><span>2. Garage Boom Arm</span><span id="garageBadge" class="badge">DOWN</span></div>
         <button id="btnGarage">Toggle Garage Gate</button>
       </div>
 
-      <div class="card">
+      <div id="card-tank" class="card">
         <div class="card-title">
           <span>3. Water Tank & Pump</span>
           <span>
@@ -880,18 +914,18 @@
         <button id="btnPump">Toggle Irrigation Pump</button>
       </div>
 
-      <div class="card">
+      <div id="card-radar" class="card">
         <div class="card-title"><span>4. Perimeter Radar</span><span id="radarBadge" class="badge">SCANNING</span></div>
         <button id="btnRadarSweep">Pause / Resume Radar</button>
         <button id="btnPerimeterAlert">Test Perimeter Intrusion</button>
       </div>
 
-      <div class="card">
+      <div id="card-night" class="card">
         <div class="card-title"><span>5. Night Mode LEDs</span><span id="nightBadge" class="badge">DAY</span></div>
         <button id="btnNight">Toggle Night Mode</button>
       </div>
 
-      <div class="card">
+      <div id="card-fire" class="card">
         <div class="card-title"><span>6. Fire / Emergency</span><span id="fireBadge" class="badge ok">NORMAL</span></div>
         <button id="btnFire" class="danger">Trigger Emergency Mode</button>
       </div>
@@ -914,6 +948,117 @@
     const TELEGRAM_CHAT_ID = '5448245666';
 
     let generatedOtp = null;
+
+    /* نظام المؤثرات الصوتية للتحكم والإنذارات (Web Audio API) */
+    const soundEngine = {
+      enabled: true,
+      ctx: null,
+      fireTimer: null,
+      pumpTimer: null,
+      lastLowWaterAlertAt: 0,
+
+      ensureCtx() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const start = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume), start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
+      },
+
+      playClick(open = true) {
+        this.playTone(open ? 520 : 380, 0.08, 'triangle', 0.09, 0);
+        if (open) this.playTone(740, 0.09, 'sine', 0.08, 0.06);
+      },
+
+      playRadarAlert() {
+        this.playTone(920, 0.11, 'sawtooth', 0.11, 0);
+        this.playTone(1180, 0.13, 'sawtooth', 0.11, 0.11);
+      },
+
+      playLowWaterWarning() {
+        const now = Date.now();
+        if (now - this.lastLowWaterAlertAt < 1400) return;
+        this.lastLowWaterAlertAt = now;
+        this.playTone(440, 0.14, 'square', 0.08, 0);
+        this.playTone(330, 0.18, 'square', 0.08, 0.15);
+      },
+
+      setPumpLoop(active) {
+        if (this.pumpTimer) {
+          clearInterval(this.pumpTimer);
+          this.pumpTimer = null;
+        }
+        if (!active || !this.enabled) return;
+        const pulse = () => {
+          if (!this.enabled) return;
+          this.playTone(135, 0.18, 'triangle', 0.07, 0);
+          this.playTone(165, 0.15, 'sine', 0.05, 0.12);
+        };
+        pulse();
+        this.pumpTimer = setInterval(pulse, 420);
+      },
+
+      setFireAlarm(active) {
+        if (this.fireTimer) {
+          clearInterval(this.fireTimer);
+          this.fireTimer = null;
+        }
+        if (!active || !this.enabled) return;
+        const sirenCycle = () => {
+          if (!this.enabled) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.linearRampToValueAtTime(1120, now + 0.24);
+          osc.frequency.linearRampToValueAtTime(640, now + 0.48);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.52);
+        };
+        sirenCycle();
+        this.fireTimer = setInterval(sirenCycle, 560);
+      },
+
+      stopAllLoops() {
+        if (this.fireTimer) {
+          clearInterval(this.fireTimer);
+          this.fireTimer = null;
+        }
+        if (this.pumpTimer) {
+          clearInterval(this.pumpTimer);
+          this.pumpTimer = null;
+        }
+      }
+    };
 
     const loginScreen = document.getElementById('loginScreen');
     const appUI = document.getElementById('appUI');
@@ -942,12 +1087,11 @@
       };
     }
 
-    /* مشهد بيت ذكي متحرك في خلفية صفحة تسجيل الدخول */
+    /* مشهد بيت ذكي ثلاثي الأبعاد بألوان أرجوانية وسماوية في خلفية صفحة تسجيل الدخول */
     let bgRenderer = null;
     let bgScene = null;
     let bgCamera = null;
     let bgHouseGroup = null;
-    let bgBeacon = null;
     let bgWindowMeshes = [];
 
     function initAuthSmartHouseBackground() {
@@ -957,109 +1101,129 @@
       const { width, height } = getViewportSize();
       bgScene = new THREE.Scene();
       bgCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 200);
-      bgCamera.position.set(0, 3.6, 11.5);
-      bgCamera.lookAt(0, 0.9, 0);
+      bgCamera.position.set(0, 3.8, 11.4);
+      bgCamera.lookAt(0, 0.85, 0);
 
       bgRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       bgRenderer.setSize(width, height);
       bgRenderer.outputColorSpace = THREE.SRGBColorSpace;
 
-      const ambient = new THREE.AmbientLight(0x93c5fd, 1.0);
+      const ambient = new THREE.AmbientLight(0xc4b5fd, 1.05);
       bgScene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
-      keyLight.position.set(6, 10, 8);
-      bgScene.add(keyLight);
+      const cyanLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
+      cyanLight.position.set(6, 10, 8);
+      bgScene.add(cyanLight);
 
-      const warmLight = new THREE.PointLight(0xfbbf24, 2.4, 14);
-      warmLight.position.set(-2.5, 2.2, 3.2);
-      bgScene.add(warmLight);
+      const violetLight = new THREE.PointLight(0xc084fc, 2.8, 15);
+      violetLight.position.set(-2.8, 2.4, 3.5);
+      bgScene.add(violetLight);
 
-      const grid = new THREE.GridHelper(22, 22, 0x0284c7, 0x0f172a);
+      const grid = new THREE.GridHelper(24, 24, 0x8b5cf6, 0x1e1b4b);
       grid.position.y = -1.65;
       bgScene.add(grid);
 
       bgHouseGroup = new THREE.Group();
 
       const baseMat = new THREE.MeshStandardMaterial({
-        color: 0x0f172a,
-        roughness: 0.35,
-        metalness: 0.65
+        color: 0x13112b,
+        roughness: 0.3,
+        metalness: 0.7
       });
       const wallMat = new THREE.MeshStandardMaterial({
-        color: 0x1e293b,
-        roughness: 0.45,
-        metalness: 0.35
+        color: 0x1e1b4b,
+        roughness: 0.42,
+        metalness: 0.4
       });
       const roofMat = new THREE.MeshStandardMaterial({
-        color: 0x0284c7,
-        roughness: 0.3,
+        color: 0x7c3aed,
+        roughness: 0.28,
+        metalness: 0.65
+      });
+      const trimMat = new THREE.MeshStandardMaterial({
+        color: 0x0ea5e9,
+        roughness: 0.25,
         metalness: 0.6
       });
       const winMat = new THREE.MeshStandardMaterial({
-        color: 0x7dd3fc,
+        color: 0x67e8f9,
         emissive: 0x38bdf8,
-        emissiveIntensity: 1.5,
+        emissiveIntensity: 1.65,
         roughness: 0.15
       });
 
-      const plot = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.28, 5.4), baseMat);
+      const plot = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.28, 5.6), baseMat);
       plot.position.y = -1.5;
       bgHouseGroup.add(plot);
 
-      const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.1, 3.1), wallMat);
-      mainBlock.position.set(-0.6, -0.3, 0);
+      const gardenPad = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 4.6), new THREE.MeshStandardMaterial({
+        color: 0x10b981,
+        roughness: 0.7,
+        metalness: 0.1
+      }));
+      gardenPad.position.set(2.1, -1.32, 0);
+      bgHouseGroup.add(gardenPad);
+
+      const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(3.7, 2.05, 3.0), wallMat);
+      mainBlock.position.set(-0.75, -0.32, 0);
       bgHouseGroup.add(mainBlock);
 
-      const upperBlock = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.5, 2.4), wallMat);
-      upperBlock.position.set(-1.1, 1.45, -0.15);
+      const upperBlock = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.45, 2.3), wallMat);
+      upperBlock.position.set(-1.25, 1.4, -0.15);
       bgHouseGroup.add(upperBlock);
 
-      const mainRoof = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.18, 3.4), roofMat);
-      mainRoof.position.set(-0.6, 0.8, 0);
+      const mainRoof = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.18, 3.3), roofMat);
+      mainRoof.position.set(-0.75, 0.76, 0);
       bgHouseGroup.add(mainRoof);
 
-      const upperRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 2.7), roofMat);
-      upperRoof.position.set(-1.1, 2.26, -0.15);
+      const upperRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 2.6), trimMat);
+      upperRoof.position.set(-1.25, 2.2, -0.15);
       bgHouseGroup.add(upperRoof);
 
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 1.3), roofMat);
-      canopy.position.set(1.85, 0.45, 0.55);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 1.25), roofMat);
+      canopy.position.set(1.75, 0.45, 0.55);
       bgHouseGroup.add(canopy);
 
       const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.8, 0.14), baseMat);
-      pillar.position.set(2.55, -0.45, 1.05);
+      pillar.position.set(2.42, -0.45, 1.05);
       bgHouseGroup.add(pillar);
 
       const winPositions = [
-        [-1.3, -0.25, 1.57],
-        [0.15, -0.25, 1.57],
-        [-1.55, 1.45, 1.06],
-        [-0.65, 1.45, 1.06]
+        [-1.45, -0.25, 1.52],
+        [0.0, -0.25, 1.52],
+        [-1.7, 1.4, 1.02],
+        [-0.8, 1.4, 1.02]
       ];
-      bgWindowMeshes = winPositions.map(([x, y, z]) => {
-        const w = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.65, 0.08), winMat.clone());
+      bgWindowMeshes = winPositions.map(([x, y, z], i) => {
+        const mat = winMat.clone();
+        if (i % 2 === 1) {
+          mat.color.setHex(0xe9d5ff);
+          mat.emissive.setHex(0xc084fc);
+        }
+        const w = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.65, 0.08), mat);
         w.position.set(x, y, z);
         bgHouseGroup.add(w);
         return w;
       });
 
-      const beaconMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
-      bgBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), beaconMat);
-      bgBeacon.position.set(-1.1, 2.62, -0.15);
-      bgHouseGroup.add(bgBeacon);
+      const beacon = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      );
+      beacon.position.set(-1.25, 2.56, -0.15);
+      bgHouseGroup.add(beacon);
 
-      const ringGeo = new THREE.RingGeometry(0.22, 0.3, 24);
+      const ringGeo = new THREE.RingGeometry(0.24, 0.32, 24);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
+        color: 0xc084fc,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.8
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.rotation.x = Math.PI / 2;
-      ring.position.set(-1.1, 2.48, -0.15);
+      ring.position.set(-1.25, 2.4, -0.15);
       bgHouseGroup.add(ring);
 
       bgHouseGroup.position.set(0, -0.1, 0);
@@ -1075,13 +1239,13 @@
         bgHouseGroup.rotation.y = Math.sin(t * 0.35) * 0.32 - 0.25;
         bgHouseGroup.position.y = -0.1 + Math.sin(t * 1.2) * 0.06;
 
-        const pulse = 1.2 + Math.sin(t * 2.5) * 0.45;
+        const pulse = 1.25 + Math.sin(t * 2.5) * 0.5;
         bgWindowMeshes.forEach((m, idx) => {
-          m.material.emissiveIntensity = pulse + (idx % 2) * 0.2;
+          m.material.emissiveIntensity = pulse + (idx % 2) * 0.25;
         });
 
         ring.scale.setScalar(1 + ((t * 0.7) % 1) * 0.9);
-        ringMat.opacity = 0.75 * (1 - ((t * 0.7) % 1));
+        ringMat.opacity = 0.8 * (1 - ((t * 0.7) % 1));
 
         bgRenderer.render(bgScene, bgCamera);
       }
@@ -1223,6 +1387,7 @@
     let sceneInitialized = false;
 
     function unlockApp() {
+      soundEngine.ensureCtx();
       loginScreen.style.display = 'none';
       appUI.style.display = 'block';
       if (!sceneInitialized) {
@@ -1247,7 +1412,8 @@
       }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
+    function performLogout() {
+      soundEngine.stopAllLoops();
       appUI.style.display = 'none';
       loginScreen.style.display = 'flex';
       recoveryView.style.display = 'none';
@@ -1257,76 +1423,66 @@
       clearAuthFields();
       updateAuthBgSize();
       initAuthSmartHouseBackground();
-    });
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', performLogout);
+    document.getElementById('mobileLogoutBtn').addEventListener('click', performLogout);
 
     function initSmartHouse() {
       const panel = document.getElementById('panel');
       const showPanelBtn = document.getElementById('showPanelBtn');
-      const drawerHandle = document.getElementById('drawerHandle');
+      const mobilePopoverCard = document.getElementById('mobilePopoverCard');
+      const mobileChipBtns = Array.from(document.querySelectorAll('.m-chip-btn[data-mcard]'));
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const mobileSoundBtns = Array.from(document.querySelectorAll('.mobile-sound-btn'));
       const hudEnvChip = document.getElementById('hudEnvChip');
       const hudSecChip = document.getElementById('hudSecChip');
 
-      function setMobileDrawerState(open) {
-        if (window.innerWidth > 768) return;
-        panel.classList.remove('hidden-panel');
-        panel.style.transform = '';
-        if (open) {
-          panel.classList.remove('drawer-closed');
-          showPanelBtn.style.display = 'none';
-        } else {
-          panel.classList.add('drawer-closed');
-          showPanelBtn.style.display = 'block';
+      let activeMobileCardId = null;
+      let originalMobileParent = null;
+
+      function returnMobileCardToPanel() {
+        if (!activeMobileCardId || !originalMobileParent) return;
+        const currentCard = document.getElementById(activeMobileCardId);
+        if (currentCard && originalMobileParent) {
+          originalMobileParent.appendChild(currentCard);
         }
+        mobilePopoverCard.style.display = 'none';
+        mobileChipBtns.forEach((b) => b.classList.remove('active-tab'));
+        activeMobileCardId = null;
+        originalMobileParent = null;
       }
 
-      if (window.innerWidth <= 768) {
-        setMobileDrawerState(false);
-      }
+      mobileChipBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          soundEngine.ensureCtx();
+          const targetId = btn.dataset.mcard;
+          const cardEl = document.getElementById(targetId);
+          if (!cardEl) return;
+
+          if (activeMobileCardId === targetId) {
+            returnMobileCardToPanel();
+            return;
+          }
+
+          returnMobileCardToPanel();
+          originalMobileParent = cardEl.parentElement;
+          activeMobileCardId = targetId;
+          btn.classList.add('active-tab');
+          mobilePopoverCard.innerHTML = '';
+          mobilePopoverCard.appendChild(cardEl);
+          mobilePopoverCard.style.display = 'block';
+        });
+      });
 
       document.getElementById('hidePanelBtn').addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          setMobileDrawerState(false);
-        } else {
-          panel.classList.add('hidden-panel');
-          showPanelBtn.style.display = 'block';
-        }
+        panel.classList.add('hidden-panel');
+        showPanelBtn.style.display = 'block';
       });
 
       showPanelBtn.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          setMobileDrawerState(true);
-        } else {
-          panel.classList.remove('hidden-panel');
-          showPanelBtn.style.display = 'none';
-        }
-      });
-
-      /* سحب الدرج لليمين لإغلاقه على الموبايل */
-      let dragStartX = null;
-      drawerHandle.addEventListener('pointerdown', (e) => {
-        if (window.innerWidth > 768) return;
-        dragStartX = e.clientX;
-        drawerHandle.setPointerCapture(e.pointerId);
-        panel.style.transition = 'none';
-      });
-
-      drawerHandle.addEventListener('pointermove', (e) => {
-        if (dragStartX === null || window.innerWidth > 768) return;
-        const deltaX = Math.max(0, e.clientX - dragStartX);
-        panel.style.transform = `translateX(${deltaX}px)`;
-      });
-
-      drawerHandle.addEventListener('pointerup', (e) => {
-        if (dragStartX === null || window.innerWidth > 768) return;
-        const deltaX = Math.max(0, e.clientX - dragStartX);
-        dragStartX = null;
-        panel.style.transition = '';
-        panel.style.transform = '';
-        if (deltaX > 55) {
-          setMobileDrawerState(false);
-        } else {
-          setMobileDrawerState(true);
-        }
+        panel.classList.remove('hidden-panel');
+        showPanelBtn.style.display = 'none';
       });
 
       const { width: initW, height: initH } = getViewportSize();
@@ -1384,17 +1540,43 @@
         radarDir: 1
       };
 
+      function syncSoundButtons() {
+        soundToggleBtn.textContent = soundEngine.enabled ? 'SFX ON' : 'SFX OFF';
+        soundToggleBtn.classList.toggle('muted', !soundEngine.enabled);
+        mobileSoundBtns.forEach((b) => {
+          b.textContent = soundEngine.enabled ? 'SFX' : 'MUTE';
+          b.classList.toggle('muted', !soundEngine.enabled);
+        });
+      }
+
+      function toggleSound() {
+        soundEngine.enabled = !soundEngine.enabled;
+        syncSoundButtons();
+        if (!soundEngine.enabled) {
+          soundEngine.stopAllLoops();
+        } else {
+          soundEngine.ensureCtx();
+          soundEngine.playTone(620, 0.08, 'sine', 0.08, 0);
+          soundEngine.setPumpLoop(state.pumpOn);
+          soundEngine.setFireAlarm(state.fireEmergency);
+        }
+      }
+
+      soundToggleBtn.addEventListener('click', toggleSound);
+      mobileSoundBtns.forEach((b) => b.addEventListener('click', toggleSound));
+      syncSoundButtons();
+
       function syncHudChips() {
         hudEnvChip.textContent = state.nightMode ? 'NIGHT MODE' : 'DAY MODE';
         if (state.fireEmergency) {
           hudSecChip.textContent = 'FIRE ALERT';
-          hudSecChip.style.color = '#fca5a5';
+          hudSecChip.style.color = '#fda4af';
         } else if (state.radarAlert) {
           hudSecChip.textContent = 'INTRUDER ALERT';
           hudSecChip.style.color = '#fdba74';
         } else {
           hudSecChip.textContent = 'PERIMETER OK';
-          hudSecChip.style.color = '#86efac';
+          hudSecChip.style.color = '#6ee7b7';
         }
       }
 
@@ -1415,8 +1597,8 @@
       function drawRadarScope() {
         rCtx.clearRect(0, 0, radarCanvas.width, radarCanvas.height);
 
-        const brightColor = state.radarAlert ? '#fca5a5' : '#86efac';
-        const glowRgb = state.radarAlert ? '239, 68, 68' : '34, 197, 94';
+        const brightColor = state.radarAlert ? '#fda4af' : '#86efac';
+        const glowRgb = state.radarAlert ? '244, 63, 94' : '34, 197, 94';
 
         rCtx.strokeStyle = `rgba(${glowRgb}, 0.28)`;
         rCtx.lineWidth = 1;
@@ -1460,12 +1642,12 @@
           const tx = rCx + Math.cos(tAngle) * tDist;
           const ty = rCy + Math.sin(tAngle) * tDist;
 
-          rCtx.fillStyle = '#ef4444';
+          rCtx.fillStyle = '#f43f5e';
           rCtx.beginPath();
           rCtx.arc(tx, ty, 5, 0, Math.PI * 2);
           rCtx.fill();
 
-          rCtx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+          rCtx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
           rCtx.lineWidth = 1.5;
           rCtx.beginPath();
           rCtx.arc(tx, ty, 10, 0, Math.PI * 2);
@@ -1479,9 +1661,9 @@
         const targetEl = document.getElementById('radarTargetText');
         if (state.radarAlert) {
           statusEl.textContent = 'ALERT';
-          statusEl.style.color = '#f87171';
+          statusEl.style.color = '#fb7185';
           targetEl.textContent = 'INTRUDER';
-          targetEl.style.color = '#f87171';
+          targetEl.style.color = '#fb7185';
         } else {
           statusEl.textContent = state.radarSweep ? 'ACTIVE' : 'PAUSED';
           statusEl.style.color = '#4ade80';
@@ -1544,11 +1726,13 @@
           } else {
             pumpLight.position.set(center.x + radius * 0.5, center.y + 8, center.z);
           }
+          soundEngine.setPumpLoop(true);
         } else {
           pumpBadge.textContent = 'PUMP OFF';
           pumpBadge.className = 'badge';
           setEmissiveByCandidates(['garden_pump', 'water_pump', 'irrigation_pump', 'pump'], 0x000000, 0);
           pumpLight.intensity = 0;
+          soundEngine.setPumpLoop(false);
         }
       }
 
@@ -1586,6 +1770,7 @@
       });
 
       document.getElementById('camOverview').onclick = () => {
+        soundEngine.playClick(true);
         setActiveCamButton('camOverview');
         const isMobile = window.innerWidth <= 768;
         const shiftX = isMobile ? 0 : radius * 0.18;
@@ -1597,6 +1782,7 @@
       };
 
       document.getElementById('camFront').onclick = () => {
+        soundEngine.playClick(true);
         setActiveCamButton('camFront');
         const shiftX = window.innerWidth <= 768 ? 0 : radius * 0.14;
         goToView(
@@ -1606,6 +1792,7 @@
       };
 
       document.getElementById('camGarage').onclick = () => {
+        soundEngine.playClick(true);
         setActiveCamButton('camGarage');
         goToView(
           [center.x - radius * 0.55, center.y + radius * 0.15, center.z + radius * 1.15],
@@ -1614,6 +1801,7 @@
       };
 
       document.getElementById('camGarden').onclick = () => {
+        soundEngine.playClick(true);
         setActiveCamButton('camGarden');
         goToView(
           [center.x + radius * 0.75, center.y + radius * 0.2, center.z + radius * 1.15],
@@ -1622,6 +1810,7 @@
       };
 
       document.getElementById('camTop').onclick = () => {
+        soundEngine.playClick(true);
         setActiveCamButton('camTop');
         const shiftX = window.innerWidth <= 768 ? 0 : radius * 0.18;
         goToView(
@@ -1636,6 +1825,7 @@
 
       document.getElementById('btnDoor').onclick = () => {
         state.doorOpen = !state.doorOpen;
+        soundEngine.playClick(state.doorOpen);
         const badge = document.getElementById('doorBadge');
         badge.textContent = state.doorOpen ? 'OPEN' : 'CLOSED';
         badge.className = state.doorOpen ? 'badge ok' : 'badge';
@@ -1644,6 +1834,7 @@
 
       document.getElementById('btnGarage').onclick = () => {
         state.garageOpen = !state.garageOpen;
+        soundEngine.playClick(state.garageOpen);
         const badge = document.getElementById('garageBadge');
         badge.textContent = state.garageOpen ? 'OPEN' : 'DOWN';
         badge.className = state.garageOpen ? 'badge ok' : 'badge';
@@ -1660,6 +1851,7 @@
           state.pumpOn = false;
           setEmissive('tank_level_sensor', 0xef4444, 2.5);
           updatePumpVisuals();
+          soundEngine.playLowWaterWarning();
         } else {
           tankBadge.textContent = `${state.tankLevel}%`;
           tankBadge.className = 'badge ok';
@@ -1669,6 +1861,7 @@
 
       document.getElementById('btnPump').onclick = () => {
         if (state.tankLevel <= 20) {
+          soundEngine.playLowWaterWarning();
           alert('Water tank is at or below 20%! Refill tank first.');
           return;
         }
@@ -1678,9 +1871,16 @@
 
       document.getElementById('btnRadarSweep').onclick = () => {
         state.radarSweep = !state.radarSweep;
+        soundEngine.playClick(state.radarSweep);
       };
+
       document.getElementById('btnPerimeterAlert').onclick = () => {
         state.radarAlert = !state.radarAlert;
+        if (state.radarAlert) {
+          soundEngine.playRadarAlert();
+        } else {
+          soundEngine.playClick(false);
+        }
         const badge = document.getElementById('radarBadge');
         badge.textContent = state.radarAlert ? 'INTRUDER!' : 'SCANNING';
         badge.className = state.radarAlert ? 'badge warn' : 'badge';
@@ -1691,6 +1891,7 @@
 
       document.getElementById('btnNight').onclick = () => {
         state.nightMode = !state.nightMode;
+        soundEngine.playClick(state.nightMode);
         const badge = document.getElementById('nightBadge');
         badge.textContent = state.nightMode ? 'NIGHT ON' : 'DAY';
         badge.className = state.nightMode ? 'badge ok' : 'badge';
@@ -1707,6 +1908,7 @@
 
       document.getElementById('btnFire').onclick = () => {
         state.fireEmergency = !state.fireEmergency;
+        soundEngine.setFireAlarm(state.fireEmergency);
         const badge = document.getElementById('fireBadge');
         const banner = document.getElementById('emergencyBanner');
 
@@ -1734,8 +1936,7 @@
         renderer.setSize(width, height);
 
         if (window.innerWidth > 768) {
-          panel.classList.remove('drawer-closed');
-          panel.style.transform = '';
+          returnMobileCardToPanel();
         }
       }
 
