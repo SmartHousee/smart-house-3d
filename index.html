@@ -6,10 +6,10 @@
   <title>Smart House 3D Digital Twin</title>
   <style>
     :root {
-      --bg-dark: #060911;
-      --surface: rgba(15, 23, 42, 0.86);
-      --surface-card: rgba(30, 41, 59, 0.68);
-      --border: rgba(148, 163, 184, 0.18);
+      --bg-dark: #050811;
+      --surface: rgba(11, 18, 34, 0.84);
+      --surface-card: rgba(23, 35, 58, 0.72);
+      --border: rgba(125, 211, 252, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
@@ -22,8 +22,11 @@
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: var(--bg-dark);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -31,7 +34,7 @@
       touch-action: none;
     }
 
-    /* صفحة تسجيل الدخول واسترجاع الباسورد */
+    /* صفحة تسجيل الدخول واسترجاع الباسورد مع خلفية بيت ذكي 3D */
     #loginScreen {
       position: fixed;
       inset: 0;
@@ -42,31 +45,49 @@
       padding: 18px;
       touch-action: auto;
       background:
-        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.22), transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(34, 211, 238, 0.14), transparent 45%),
-        linear-gradient(160deg, #090f1d 0%, #050811 100%);
-      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+        radial-gradient(circle at 20% 18%, rgba(37, 99, 235, 0.24), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(34, 211, 238, 0.16), transparent 48%),
+        linear-gradient(155deg, #070d1b 0%, #040711 100%);
+    }
+
+    #authBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .auth-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(5, 8, 17, 0.42) 0%, rgba(5, 8, 17, 0.22) 50%, rgba(5, 8, 17, 0.52) 100%),
+        linear-gradient(180deg, rgba(5, 8, 17, 0.35) 0%, rgba(5, 8, 17, 0.18) 50%, rgba(5, 8, 17, 0.62) 100%);
     }
 
     .login-box {
+      position: relative;
+      z-index: 5;
       width: 100%;
-      max-width: 385px;
-      background: rgba(15, 23, 42, 0.92);
+      max-width: 392px;
+      background: rgba(11, 18, 34, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 36px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .login-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .brand-left {
@@ -95,11 +116,51 @@
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.6px;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--accent);
+    }
+
+    .smart-hero-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-meta strong {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-meta span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .hero-status {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+      white-space: nowrap;
     }
 
     .field {
@@ -125,7 +186,7 @@
       padding: 11px 13px;
       border-radius: 11px;
       border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(6, 10, 18, 0.88);
+      background: rgba(6, 10, 18, 0.85);
       color: #fff;
       font-size: 14px;
       outline: none;
@@ -238,8 +299,22 @@
       text-align: center;
     }
 
-    /* واجهة الداشبورد المطورة (ديسكتوب افتراضي) */
-    #appUI { display: none; }
+    /* واجهة الداشبورد المطورة */
+    #appUI {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    #appUI canvas.three-main-canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
 
     #hud {
       position: fixed;
@@ -304,7 +379,7 @@
       right: 14px;
       z-index: 14;
       width: 312px;
-      max-height: calc(100vh - 28px);
+      max-height: calc(100dvh - 28px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
@@ -316,9 +391,16 @@
       border: 1px solid var(--border);
       font-size: 13px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    #panel.hidden-panel { display: none; }
+    #panel.hidden-panel {
+      display: none;
+    }
+
+    .drawer-handle {
+      display: none;
+    }
 
     #panel::-webkit-scrollbar { width: 5px; }
     #panel::-webkit-scrollbar-thumb {
@@ -505,81 +587,143 @@
       gap: 8px;
     }
 
-    /* تحسينات واجهة الموبايل فقط مع الحفاظ على اللابتوب كما هو */
+    /* واجهة الموبايل: درج جانبي صغير على اليمين + رادار مصغر + شاشة 3D كاملة */
     @media (max-width: 768px) {
       #hud { display: none; }
 
+      .login-box {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
       #radarWidget {
-        top: 10px;
+        top: 12px;
         bottom: auto;
-        left: 10px;
-        padding: 7px 9px;
-        border-radius: 13px;
+        left: 12px;
+        padding: 6px 8px;
+        border-radius: 12px;
       }
 
       #radarHeader {
-        font-size: 9.5px;
-        margin-bottom: 4px;
-        gap: 6px;
+        font-size: 8.5px;
+        margin-bottom: 3px;
+        gap: 4px;
       }
 
       #radarCanvas {
-        width: 84px;
-        height: 84px;
+        width: 72px;
+        height: 72px;
       }
 
       #radarFooter {
-        margin-top: 4px;
-        font-size: 9px;
+        margin-top: 3px;
+        font-size: 8px;
         gap: 4px;
       }
 
       #showPanelBtn {
-        top: 10px;
-        right: 10px;
-        padding: 9px 14px;
-        font-size: 12px;
-        border-radius: 12px;
+        top: 12px;
+        right: 12px;
+        padding: 8px 12px;
+        font-size: 11.5px;
+        border-radius: 11px;
       }
 
       #panel {
-        top: auto;
-        bottom: 10px;
+        top: 12px;
+        bottom: 12px;
         right: 10px;
-        left: 10px;
-        width: auto;
-        max-height: 44vh;
-        padding: 11px 12px;
+        left: auto;
+        width: 228px;
+        max-height: calc(100dvh - 24px);
+        padding: 9px 10px 12px 14px;
         border-radius: 16px;
+        transform: translateX(0);
+      }
+
+      #panel.drawer-closed {
+        transform: translateX(calc(100% + 16px));
+        pointer-events: none;
+      }
+
+      .drawer-handle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        width: 100%;
+        padding: 2px 0 6px;
+        margin-bottom: 4px;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .drawer-handle::before {
+        content: "";
+        width: 34px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.45);
       }
 
       .panel-top {
-        margin-bottom: 9px;
-        padding-bottom: 8px;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        gap: 4px;
       }
 
       #panel h3 {
-        font-size: 13px;
+        font-size: 11.5px;
+        line-height: 1.25;
+      }
+
+      .top-small-btn {
+        padding: 4px 6px;
+        font-size: 10px;
+        border-radius: 7px;
       }
 
       .card {
-        padding: 9px 10px;
-        margin-bottom: 8px;
-        border-radius: 12px;
+        padding: 8px 9px;
+        margin-bottom: 7px;
+        border-radius: 11px;
+        font-size: 11px;
+      }
+
+      .card-title {
+        margin-bottom: 5px;
+        font-size: 11px;
+      }
+
+      .badge {
+        padding: 2px 6px;
+        font-size: 9px;
+      }
+
+      .cam-grid {
+        gap: 4px;
       }
 
       button {
-        padding: 9px 10px;
-        font-size: 12px;
+        padding: 6px 7px;
+        font-size: 10.5px;
+        border-radius: 8px;
+        margin-top: 4px;
+      }
+
+      input[type="range"] {
+        margin: 4px 0 2px;
       }
 
       #emergencyBanner {
-        top: 10px;
-        bottom: auto;
-        left: 112px;
-        right: 10px;
+        top: auto;
+        bottom: 14px;
+        left: 12px;
+        right: 12px;
         transform: none;
-        padding: 8px 10px;
+        padding: 8px 12px;
         font-size: 11px;
         border-radius: 10px;
       }
@@ -597,6 +741,9 @@
 <body>
   <!-- شاشة تسجيل الدخول واسترجاع الباسورد -->
   <div id="loginScreen">
+    <canvas id="authBgCanvas"></canvas>
+    <div class="auth-vignette"></div>
+
     <div class="login-box">
       <div class="login-brand">
         <div class="brand-left">
@@ -604,6 +751,14 @@
           <h2 id="authTitle">Smart House Login</h2>
         </div>
         <span class="sys-pill">3D TWIN</span>
+      </div>
+
+      <div class="smart-hero-strip">
+        <div class="hero-meta">
+          <strong>Smart Residence Command</strong>
+          <span>Automated Access & Live 3D Telemetry</span>
+        </div>
+        <span class="hero-status">ONLINE</span>
       </div>
 
       <!-- نموذج تسجيل الدخول -->
@@ -671,7 +826,7 @@
 
     <div id="radarWidget">
       <div id="radarHeader">
-        <span>RADAR SCOPE</span>
+        <span>RADAR</span>
         <span id="radarScopeStatus" style="color:#4ade80;">ACTIVE</span>
       </div>
       <canvas id="radarCanvas" width="164" height="164"></canvas>
@@ -682,8 +837,9 @@
     </div>
 
     <div id="panel">
+      <div id="drawerHandle" class="drawer-handle" title="Slide to close drawer"></div>
       <div class="panel-top">
-        <h3>Control & Simulation Panel</h3>
+        <h3>Controls</h3>
         <div class="panel-top-btns">
           <button id="hidePanelBtn" class="top-small-btn" type="button">Hide</button>
           <button id="logoutBtn" class="top-small-btn" type="button">Logout</button>
@@ -777,6 +933,171 @@
     const newPasswordInput = document.getElementById('newPassword');
     const resetPassBtn = document.getElementById('resetPassBtn');
     const recoveryMsg = document.getElementById('recoveryMsg');
+
+    function getViewportSize() {
+      const vv = window.visualViewport;
+      return {
+        width: vv ? Math.round(vv.width) : window.innerWidth,
+        height: vv ? Math.round(vv.height) : window.innerHeight
+      };
+    }
+
+    /* مشهد بيت ذكي متحرك في خلفية صفحة تسجيل الدخول */
+    let bgRenderer = null;
+    let bgScene = null;
+    let bgCamera = null;
+    let bgHouseGroup = null;
+    let bgBeacon = null;
+    let bgWindowMeshes = [];
+
+    function initAuthSmartHouseBackground() {
+      const canvas = document.getElementById('authBgCanvas');
+      if (!canvas || bgRenderer) return;
+
+      const { width, height } = getViewportSize();
+      bgScene = new THREE.Scene();
+      bgCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 200);
+      bgCamera.position.set(0, 3.6, 11.5);
+      bgCamera.lookAt(0, 0.9, 0);
+
+      bgRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      bgRenderer.setSize(width, height);
+      bgRenderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const ambient = new THREE.AmbientLight(0x93c5fd, 1.0);
+      bgScene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
+      keyLight.position.set(6, 10, 8);
+      bgScene.add(keyLight);
+
+      const warmLight = new THREE.PointLight(0xfbbf24, 2.4, 14);
+      warmLight.position.set(-2.5, 2.2, 3.2);
+      bgScene.add(warmLight);
+
+      const grid = new THREE.GridHelper(22, 22, 0x0284c7, 0x0f172a);
+      grid.position.y = -1.65;
+      bgScene.add(grid);
+
+      bgHouseGroup = new THREE.Group();
+
+      const baseMat = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        roughness: 0.35,
+        metalness: 0.65
+      });
+      const wallMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.45,
+        metalness: 0.35
+      });
+      const roofMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7,
+        roughness: 0.3,
+        metalness: 0.6
+      });
+      const winMat = new THREE.MeshStandardMaterial({
+        color: 0x7dd3fc,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 1.5,
+        roughness: 0.15
+      });
+
+      const plot = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.28, 5.4), baseMat);
+      plot.position.y = -1.5;
+      bgHouseGroup.add(plot);
+
+      const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.1, 3.1), wallMat);
+      mainBlock.position.set(-0.6, -0.3, 0);
+      bgHouseGroup.add(mainBlock);
+
+      const upperBlock = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.5, 2.4), wallMat);
+      upperBlock.position.set(-1.1, 1.45, -0.15);
+      bgHouseGroup.add(upperBlock);
+
+      const mainRoof = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.18, 3.4), roofMat);
+      mainRoof.position.set(-0.6, 0.8, 0);
+      bgHouseGroup.add(mainRoof);
+
+      const upperRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 2.7), roofMat);
+      upperRoof.position.set(-1.1, 2.26, -0.15);
+      bgHouseGroup.add(upperRoof);
+
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 1.3), roofMat);
+      canopy.position.set(1.85, 0.45, 0.55);
+      bgHouseGroup.add(canopy);
+
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.8, 0.14), baseMat);
+      pillar.position.set(2.55, -0.45, 1.05);
+      bgHouseGroup.add(pillar);
+
+      const winPositions = [
+        [-1.3, -0.25, 1.57],
+        [0.15, -0.25, 1.57],
+        [-1.55, 1.45, 1.06],
+        [-0.65, 1.45, 1.06]
+      ];
+      bgWindowMeshes = winPositions.map(([x, y, z]) => {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.65, 0.08), winMat.clone());
+        w.position.set(x, y, z);
+        bgHouseGroup.add(w);
+        return w;
+      });
+
+      const beaconMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+      bgBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), beaconMat);
+      bgBeacon.position.set(-1.1, 2.62, -0.15);
+      bgHouseGroup.add(bgBeacon);
+
+      const ringGeo = new THREE.RingGeometry(0.22, 0.3, 24);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.75
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(-1.1, 2.48, -0.15);
+      bgHouseGroup.add(ring);
+
+      bgHouseGroup.position.set(0, -0.1, 0);
+      bgScene.add(bgHouseGroup);
+
+      const clock = new THREE.Clock();
+      function animateBg() {
+        if (loginScreen.style.display === 'none') {
+          return;
+        }
+        requestAnimationFrame(animateBg);
+        const t = clock.getElapsedTime();
+        bgHouseGroup.rotation.y = Math.sin(t * 0.35) * 0.32 - 0.25;
+        bgHouseGroup.position.y = -0.1 + Math.sin(t * 1.2) * 0.06;
+
+        const pulse = 1.2 + Math.sin(t * 2.5) * 0.45;
+        bgWindowMeshes.forEach((m, idx) => {
+          m.material.emissiveIntensity = pulse + (idx % 2) * 0.2;
+        });
+
+        ring.scale.setScalar(1 + ((t * 0.7) % 1) * 0.9);
+        ringMat.opacity = 0.75 * (1 - ((t * 0.7) % 1));
+
+        bgRenderer.render(bgScene, bgCamera);
+      }
+      animateBg();
+    }
+
+    function updateAuthBgSize() {
+      if (!bgRenderer || !bgCamera) return;
+      const { width, height } = getViewportSize();
+      bgCamera.aspect = width / height;
+      bgCamera.updateProjectionMatrix();
+      bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      bgRenderer.setSize(width, height);
+    }
+
+    initAuthSmartHouseBackground();
 
     function clearAuthFields() {
       usernameInput.value = '';
@@ -934,32 +1255,90 @@
       authTitle.textContent = 'Smart House Login';
       loginSuccess.style.display = 'none';
       clearAuthFields();
+      updateAuthBgSize();
+      initAuthSmartHouseBackground();
     });
 
     function initSmartHouse() {
       const panel = document.getElementById('panel');
       const showPanelBtn = document.getElementById('showPanelBtn');
+      const drawerHandle = document.getElementById('drawerHandle');
       const hudEnvChip = document.getElementById('hudEnvChip');
       const hudSecChip = document.getElementById('hudSecChip');
 
+      function setMobileDrawerState(open) {
+        if (window.innerWidth > 768) return;
+        panel.classList.remove('hidden-panel');
+        panel.style.transform = '';
+        if (open) {
+          panel.classList.remove('drawer-closed');
+          showPanelBtn.style.display = 'none';
+        } else {
+          panel.classList.add('drawer-closed');
+          showPanelBtn.style.display = 'block';
+        }
+      }
+
+      if (window.innerWidth <= 768) {
+        setMobileDrawerState(false);
+      }
+
       document.getElementById('hidePanelBtn').addEventListener('click', () => {
-        panel.classList.add('hidden-panel');
-        showPanelBtn.style.display = 'block';
+        if (window.innerWidth <= 768) {
+          setMobileDrawerState(false);
+        } else {
+          panel.classList.add('hidden-panel');
+          showPanelBtn.style.display = 'block';
+        }
       });
 
       showPanelBtn.addEventListener('click', () => {
-        panel.classList.remove('hidden-panel');
-        showPanelBtn.style.display = 'none';
+        if (window.innerWidth <= 768) {
+          setMobileDrawerState(true);
+        } else {
+          panel.classList.remove('hidden-panel');
+          showPanelBtn.style.display = 'none';
+        }
       });
 
+      /* سحب الدرج لليمين لإغلاقه على الموبايل */
+      let dragStartX = null;
+      drawerHandle.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth > 768) return;
+        dragStartX = e.clientX;
+        drawerHandle.setPointerCapture(e.pointerId);
+        panel.style.transition = 'none';
+      });
+
+      drawerHandle.addEventListener('pointermove', (e) => {
+        if (dragStartX === null || window.innerWidth > 768) return;
+        const deltaX = Math.max(0, e.clientX - dragStartX);
+        panel.style.transform = `translateX(${deltaX}px)`;
+      });
+
+      drawerHandle.addEventListener('pointerup', (e) => {
+        if (dragStartX === null || window.innerWidth > 768) return;
+        const deltaX = Math.max(0, e.clientX - dragStartX);
+        dragStartX = null;
+        panel.style.transition = '';
+        panel.style.transform = '';
+        if (deltaX > 55) {
+          setMobileDrawerState(false);
+        } else {
+          setMobileDrawerState(true);
+        }
+      });
+
+      const { width: initW, height: initH } = getViewportSize();
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x090f1d);
 
-      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 3000);
+      const camera = new THREE.PerspectiveCamera(50, initW / initH, 0.1, 3000);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.domElement.classList.add('three-main-canvas');
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(initW, initH);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       appUI.prepend(renderer.domElement);
 
@@ -1101,12 +1480,12 @@
         if (state.radarAlert) {
           statusEl.textContent = 'ALERT';
           statusEl.style.color = '#f87171';
-          targetEl.textContent = 'INTRUDER DETECTED';
+          targetEl.textContent = 'INTRUDER';
           targetEl.style.color = '#f87171';
         } else {
           statusEl.textContent = state.radarSweep ? 'ACTIVE' : 'PAUSED';
           statusEl.style.color = '#4ade80';
-          targetEl.textContent = 'NO TARGET';
+          targetEl.textContent = 'CLEAR';
           targetEl.style.color = '#86efac';
         }
       }
@@ -1176,12 +1555,11 @@
       function applyOverviewCamera() {
         const isMobile = window.innerWidth <= 768;
         const shiftX = isMobile ? 0 : radius * 0.18;
-        const shiftY = isMobile ? -radius * 0.14 : 0;
         const distMult = isMobile ? 1.85 : 1.45;
-        controls.target.set(center.x + shiftX, center.y + shiftY, center.z);
+        controls.target.set(center.x + shiftX, center.y, center.z);
         camera.position.set(
           center.x + shiftX + radius * 0.9,
-          center.y + shiftY + radius * 0.85,
+          center.y + radius * 0.85,
           center.z + radius * distMult
         );
       }
@@ -1211,11 +1589,10 @@
         setActiveCamButton('camOverview');
         const isMobile = window.innerWidth <= 768;
         const shiftX = isMobile ? 0 : radius * 0.18;
-        const shiftY = isMobile ? -radius * 0.14 : 0;
         const distMult = isMobile ? 1.85 : 1.45;
         goToView(
-          [center.x + shiftX + radius * 0.9, center.y + shiftY + radius * 0.85, center.z + radius * distMult],
-          [center.x + shiftX, center.y + shiftY, center.z]
+          [center.x + shiftX + radius * 0.9, center.y + radius * 0.85, center.z + radius * distMult],
+          [center.x + shiftX, center.y, center.z]
         );
       };
 
@@ -1348,12 +1725,24 @@
 
       syncHudChips();
 
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
+      function handleViewportResize() {
+        updateAuthBgSize();
+        const { width, height } = getViewportSize();
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
+        renderer.setSize(width, height);
+
+        if (window.innerWidth > 768) {
+          panel.classList.remove('drawer-closed');
+          panel.style.transform = '';
+        }
+      }
+
+      window.addEventListener('resize', handleViewportResize);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleViewportResize);
+      }
 
       function animate() {
         requestAnimationFrame(animate);
